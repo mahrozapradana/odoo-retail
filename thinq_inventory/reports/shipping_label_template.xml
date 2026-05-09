@@ -1,0 +1,121 @@
+<odoo>
+    <template id="shipping_label_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="picking">
+                <t t-set="shipping_company" t-value="picking._get_shipping_label_company()"/>
+                <t t-set="shipping_logo_company" t-value="picking._get_shipping_label_logo_company()"/>
+                <t t-set="sender_partner" t-value="picking._get_shipping_label_sender_partner()"/>
+                <t t-set="recipient_partner" t-value="picking._get_shipping_label_recipient_partner()"/>
+                <div style="width:38mm; height:70mm; border:2px solid #000; border-radius:6px; padding:1.5mm; font-size:8px; position:relative; font-family:sans-serif;">
+                    <table style="width:100%; margin-bottom:2mm;">
+                        <tr>
+                            <td style="width:70%; vertical-align:top;">
+                                <t t-if="shipping_logo_company.logo">
+                                    <img t-att-src="'data:image/png;base64,' + shipping_logo_company.logo.decode('utf-8')"
+                                        style="height:8mm; max-width:100%; display:block; margin-bottom:0.5mm; object-fit:contain; object-position:left center;"/>
+                                </t>
+                                <div style="font-size:5px; font-weight:bold; line-height:1.2;">
+                                    <span t-esc="shipping_company.name"/>
+                                </div>
+                            </td>
+                            <td style="width:30%; vertical-align:top; text-align:right;">
+                                <img t-att-src="request.env['ir.config_parameter'].sudo().get_param('web.base.url') + '/thinq_inventory/qr?picking_id=%s' % picking.id"
+                                    style="height:8mm; width:8mm; border:1px solid #000;"
+                                    alt="QR Code"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <hr style="border:1px solid #000; margin:2px 0;"/>
+                    <div style="font-weight:bold; margin-bottom:1mm;">PENERIMA :</div>
+                    <div style="margin-bottom:2mm;">
+                        <span t-esc="recipient_partner.name"/><br/>
+                        <t t-if="recipient_partner.street">
+                            <span t-esc="recipient_partner.street"/><br/>
+                        </t>
+                        <t t-if="recipient_partner.street2">
+                            <span t-esc="recipient_partner.street2"/><br/>
+                        </t>
+                        <t t-if="recipient_partner.city or recipient_partner.state_id.name or recipient_partner.country_id.name or recipient_partner.zip">
+                            <t t-if="recipient_partner.city">
+                                <span t-esc="recipient_partner.city"/>
+                                <span t-if="recipient_partner.state_id.name or recipient_partner.country_id.name or recipient_partner.zip">, </span>
+                            </t>
+                            <t t-if="recipient_partner.state_id.name">
+                                <span t-esc="recipient_partner.state_id.name"/>
+                                <span t-if="recipient_partner.country_id.name or recipient_partner.zip">, </span>
+                            </t>
+                            <t t-if="recipient_partner.country_id.name">
+                                <span t-esc="recipient_partner.country_id.name"/>
+                                <span t-if="recipient_partner.zip"> </span>
+                            </t>
+                            <t t-if="recipient_partner.zip">
+                                <span t-esc="recipient_partner.zip"/>
+                            </t>
+                            <br/>
+                        </t>
+                        <t t-if="recipient_partner.phone or recipient_partner.mobile">
+                            <span t-esc="recipient_partner.phone or recipient_partner.mobile"/>
+                        </t>
+                    </div>
+                    <hr style="border:1px solid #000; margin:2px 0;"/>
+                    <div style="font-weight:bold; margin-bottom:1mm;">PENGIRIM :</div>
+                    <div style="margin-bottom:2mm;">
+                        <span t-esc="sender_partner.name"/><br/>
+                        <t t-if="sender_partner.street">
+                            <span t-esc="sender_partner.street"/><br/>
+                        </t>
+                        <t t-if="sender_partner.street2">
+                            <span t-esc="sender_partner.street2"/><br/>
+                        </t>
+                        <t t-if="sender_partner.city or sender_partner.state_id.name or sender_partner.country_id.name or sender_partner.zip">
+                            <t t-if="sender_partner.city">
+                                <span t-esc="sender_partner.city"/>
+                                <span t-if="sender_partner.state_id.name or sender_partner.country_id.name or sender_partner.zip">, </span>
+                            </t>
+                            <t t-if="sender_partner.state_id.name">
+                                <span t-esc="sender_partner.state_id.name"/>
+                                <span t-if="sender_partner.country_id.name or sender_partner.zip">, </span>
+                            </t>
+                            <t t-if="sender_partner.country_id.name">
+                                <span t-esc="sender_partner.country_id.name"/>
+                                <span t-if="sender_partner.zip"> </span>
+                            </t>
+                            <t t-if="sender_partner.zip">
+                                <span t-esc="sender_partner.zip"/>
+                            </t>
+                            <br/>
+                        </t>
+                        <t t-if="sender_partner.phone or sender_partner.mobile">
+                            <span t-esc="sender_partner.phone or sender_partner.mobile"/>
+                        </t>
+                    </div>
+                    <hr style="border:1px solid #000; margin:2px 0;"/>
+                    <div style="font-weight:bold; margin-bottom:0.5mm; font-size:6px;">FPO DAILY :</div>
+                    <table style="width:100%; margin-bottom:1mm;">
+                        <tr>
+                            <td style="width:50%; vertical-align:middle;">
+                                <img t-att-src="request.env['ir.config_parameter'].sudo().get_param('web.base.url') + '/thinq_inventory/static/description/img/fpo_label.png'"
+                                    style="height:6mm; width:auto;"/>
+                            </td>
+                            <td style="width:50%; vertical-align:middle; text-align:right;">
+                                <t t-if="shipping_logo_company.logo">
+                                    <img t-att-src="'data:image/png;base64,' + shipping_logo_company.logo.decode('utf-8')"
+                                        style="height:5mm; width:14mm; border-radius:0; object-fit:contain; object-position:right center;"/>
+                                </t>
+                                <t t-else="">
+                                    <div style="font-size:5px; font-weight:bold; line-height:1.1; text-align:right;">
+                                        <span t-esc="shipping_company.name"/>
+                                    </div>
+                                </t>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="text-align:center; font-size:9px; margin-top:2mm;">
+                        ~ THANK YOU ~
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

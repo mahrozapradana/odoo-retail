@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="thinq_pos_loyalty_rule_view_form" model="ir.ui.view">
+        <field name="name">loyalty.rule.form.remove.debug.invisible</field>
+        <field name="model">loyalty.rule</field>
+        <field name="inherit_id" ref="loyalty.loyalty_rule_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[field[@name='reward_point_mode']]" position="attributes">
+                <attribute name="invisible">program_type not in ('promotion', 'promo_code', 'next_order_coupons', 'loyalty', 'buy_x_get_y', 'coupons')</attribute>
+            </xpath>
+            <field name="product_domain" position="attributes">
+                <attribute name="groups"></attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

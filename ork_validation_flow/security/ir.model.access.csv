@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tier_definition_flow_internal,Tier Definition Flow Access for Internal User,model_tier_definition_flow,base.group_user,1,0,0,0
+access_tier_definition_flow_manager,Tier Definition Flow Access for Tier Validation Manager,model_tier_definition_flow,group_tier_validation,1,1,1,1
+access_tier_validation_history_internal,Tier Validation History Access for Internal User,model_tier_validation_history,base.group_user,1,0,0,0
+access_wiz_validation_restart_internal,Restart Validation Wizard Access for Internal User,model_wiz_validation_restart,base.group_user,1,1,1,1

@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+###############################################################################
+#
+#    Cybrosys Technologies Pvt. Ltd.
+#
+#    Copyright (C) 2024-TODAY Cybrosys Technologies(<https://www.cybrosys.com>)
+#    Author: Rosmy John(odoo@cybrosys.com)
+#
+#    You can modify it under the terms of the GNU AFFERO
+#    GENERAL PUBLIC LICENSE (AGPL v3), Version 3.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU AFFERO GENERAL PUBLIC LICENSE (AGPL v3) for more details.
+#
+#    You should have received a copy of the GNU AFFERO GENERAL PUBLIC LICENSE
+#    (AGPL v3) along with this program.
+#    If not, see <http://www.gnu.org/licenses/>.
+#
+###############################################################################
+import logging
+from itertools import chain
+from odoo.http import request
+from odoo import api, models
+
+_logger = logging.getLogger(__name__)
+USER_PRIVATE_FIELDS = ['password']
+concat = chain.from_iterable
+
+
+class ResUsers(models.Model):
+    """ Inherits 'res.users' to add custom functionality for logging the login
+    details of user. """
+    _inherit = 'res.users'
+
+    @api.model
+    def _get_login_request_meta(self):
+        try:
+            httprequest = request.httprequest
+        except RuntimeError:
+            httprequest = None
+        if not httprequest:
+            return {
+                'ip_address': 'XML-RPC',
+                'user_agent': 'N/A',
+            }
+        user_request = httprequest.environ or {}
+        return {
+            'ip_address': user_request.get('REMOTE_ADDR', ''),
+            'user_agent': user_request.get('HTTP_USER_AGENT', ''),
+        }
+
+    @api.model
+    def _check_credentials(self, password, user_agent_env):
+        """ Check user credentials during login and log the login details."""
+        result = super(ResUsers, self)._check_credentials(
+            password, user_agent_env)
+        request_meta = self._get_login_request_meta()
+        vals = {
+            'name': self.name,
+            'ip_address': request_meta['ip_address'],
+            'user_agent': request_meta['user_agent'],
+        }
+        self.env['login.detail'].sudo().create(vals)
+        return result

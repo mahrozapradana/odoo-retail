@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+    
+        <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//setting[@id='product_prices']" position="after">
+                    <setting id="price_control_product" invisible="not pos_restrict_price_control" class="price_control_product" title="Lock/Unlock Price by Product configuration" string="Price Control by Product" help="Restrict price modification based on product">
+                        <field name="pos_restrict_price_control_product"/>
+                    </setting>
+                </xpath>
+            </field>
+        </record>
+    
+    </data>
+    
+
+</odoo>

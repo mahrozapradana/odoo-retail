@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Target Report: Search View -->
+    <record id="view_sale_target_report_search" model="ir.ui.view">
+        <field name="name">sale.target.report.search</field>
+        <field name="model">sale.target.report</field>
+        <field name="arch" type="xml">
+            <search string="Target vs Achievement">
+                <field name="company_id" string="Branch"/>
+                <field name="parent_company_id" string="Company"/>
+                <field name="period_year" string="Year"/>
+                <field name="period_month" string="Month"/>
+                <field name="period_display" string="Period"/>
+                <filter name="filter_this_month"
+                    string="This Month"
+                    domain="[('period_year', '=', context_today().strftime('%Y')), ('period_month', '=', context_today().strftime('%m'))]"/>
+                <filter name="filter_last_month"
+                    string="Last Month"
+                    domain="[('period_year', '=', (context_today() + relativedelta(months=-1)).strftime('%Y')), ('period_month', '=', (context_today() + relativedelta(months=-1)).strftime('%m'))]"/>
+                <filter name="filter_this_year"
+                    string="This Year"
+                    domain="[('period_year', '=', context_today().strftime('%Y'))]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_company" string="Branch" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_parent_company" string="Company" context="{'group_by': 'parent_company_id'}"/>
+                    <filter name="group_year" string="Year" context="{'group_by': 'period_year'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'period_month'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period_display'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Target Report: Graph View (Target vs Achievement bar by branch) -->
+    <record id="view_sale_target_report_graph" model="ir.ui.view">
+        <field name="name">sale.target.report.graph</field>
+        <field name="model">sale.target.report</field>
+        <field name="arch" type="xml">
+            <graph string="Target vs Achievement by Branch" type="bar" stacked="0">
+                <field name="company_id" type="row"/>
+                <field name="target_amount" type="measure"/>
+                <field name="achievement_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Target Report: Pivot View -->
+    <record id="view_sale_target_report_pivot" model="ir.ui.view">
+        <field name="name">sale.target.report.pivot</field>
+        <field name="model">sale.target.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Target vs Achievement Report" display_quantity="1">
+                <field name="parent_company_id" type="row"/>
+                <field name="company_id" type="row"/>
+                <field name="period_display" type="col"/>
+                <field name="target_amount" type="measure"/>
+                <field name="achievement_amount" type="measure"/>
+                <field name="achievement_amount_untaxed" type="measure"/>
+                <field name="achievement_percentage" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Target Report: List View -->
+    <record id="view_sale_target_report_list" model="ir.ui.view">
+        <field name="name">sale.target.report.list</field>
+        <field name="model">sale.target.report</field>
+        <field name="arch" type="xml">
+            <list string="Target vs Achievement" create="0" edit="0" delete="0">
+                <field name="parent_company_id" string="Company" optional="show"/>
+                <field name="company_id" string="Branch"/>
+                <field name="period_year" string="Year"/>
+                <field name="period_month" string="Month"/>
+                <field name="target_amount" string="Target" sum="Total Target"/>
+                <field name="achievement_amount" string="Achievement (incl. tax)" sum="Total Achievement"/>
+                <field name="achievement_amount_untaxed" string="Achievement (excl. tax)" sum="Total Achievement (excl.)"/>
+                <field name="achievement_percentage" string="Achievement %" widget="percentage"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+
+</odoo>

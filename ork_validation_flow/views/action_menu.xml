@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <record id="action_window_tier_definition_flow" model="ir.actions.act_window">
+    <field name="name">Validation Flows</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">tier.definition.flow</field>
+    <field name="view_mode">list,form</field>
+    <field name="path">validation-flows</field>
+  </record>
+
+  <record id="action_window_tier_validation_history" model="ir.actions.act_window">
+    <field name="name">Tier Validation History</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">tier.validation.history</field>
+    <field name="view_mode">list,form</field>
+    <field name="path">tier-validation-history</field>
+  </record>
+</odoo>

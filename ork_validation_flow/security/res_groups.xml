@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <record id="group_tier_validation" model="res.groups">
+    <field name="name">Manage Tier Validation</field>
+  </record>
+
+  <record model="res.groups" id="base.group_system">
+    <field name="implied_ids" eval="[(4, ref('group_tier_validation'))]"/>
+  </record>
+</odoo>

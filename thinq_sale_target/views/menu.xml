@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="menu_sales_target_root" name="Sales Target" sequence="55" web_icon="thinq_sale_target,static/description/icon.png" groups="thinq_sale_target.group_sales_target_manager,thinq_sale_target.group_sales_target_user">
+    <menuitem id="menu_sale_target_dashboard" name="Dashboard" action="action_sale_target_dashboard" sequence="1" groups="thinq_sale_target.group_sales_target_manager,thinq_sale_target.group_sales_target_user" />
+    <menuitem id="menu_sales_target_targets" name="Targets" sequence="10" groups="thinq_sale_target.group_sales_target_manager,thinq_sale_target.group_sales_target_user">
+      <menuitem id="menu_sales_target_list" name="Sales Targets" action="action_sales_target" sequence="10" groups="thinq_sale_target.group_sales_target_manager,thinq_sale_target.group_sales_target_user" />
+    </menuitem>
+
+    <menuitem id="menu_sales_target_reports" name="Reports" sequence="20" groups="thinq_sale_target.group_sales_target_manager,thinq_sale_target.group_sales_target_user">
+      <menuitem id="menu_sales_target_report" name="Target vs Achievement" action="action_sales_target_report" sequence="10" groups="thinq_sale_target.group_sales_target_manager,thinq_sale_target.group_sales_target_user" />
+    </menuitem>
+  </menuitem>
+</odoo>

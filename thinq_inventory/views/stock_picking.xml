@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_picking_form_inherit" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <button name="button_validate" position="before">
+                <button string="Set to Packing" name="set_packing" type="object" class="oe_highlight" invisible="state != 'assigned' or picking_or_packing != 'picking' or picking_type_code not in ('incoming','outgoing')"/>
+                <button string="Back to Picking" name="set_picking" type="object" invisible="state != 'assigned' or picking_or_packing != 'packing' or picking_type_code not in ('incoming','outgoing')"/>
+                <button string="Packing List" name="action_box" type="object" class="oe_highlight" invisible="state != 'assigned' or picking_or_packing != 'packing' or picking_type_code not in ('incoming','outgoing')"/>
+            </button>
+
+            <xpath expr="//form/header/button[@name='%(stock.act_stock_return_picking)d']" position="attributes">
+                <attribute name="groups">stock.group_stock_manager</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_print_shipping_label"
+                    string="Shipping Label"
+                    type="object"
+                    class="btn-primary"
+                    invisible="state != 'done'" />
+                    
+                <!-- Approve button is hidden on receipt and delivery forms. -->
+                <button name="button_approve_scrap"
+                    string="Approve"
+                    type="object"
+                    class="btn-primary"
+                    invisible="1"
+                    help="Approve this picking for scrap operation"/>
+                
+                <!-- Updated Scrap Button - only show when approved -->
+                <button 
+                    name="button_whole_scrap" 
+                    string="Scrap"
+                    type="object" 
+                    class="btn-secondary"
+                    invisible="not show_scrap_button"
+                    help="Scrap all products to virtual scrap location"/>
+            </xpath>
+            
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="float-end">
+                    <field name="picking_or_packing" 
+                        widget="badge"
+                        decoration-success="picking_or_packing == 'picking'"
+                        decoration-info="picking_or_packing == 'packing'"
+                        invisible="picking_type_code not in ('incoming','outgoing') or state != 'assigned'"
+                    />
+                    <!-- Approval Status Badge -->
+                    <field name="approval_state" 
+                        widget="badge"
+                        decoration-warning="approval_state == 'pending_approval'"
+                        decoration-success="approval_state == 'approved'"
+                        invisible="state != 'done' or picking_type_code not in ('incoming','outgoing')"
+                    />
+                </div>
+            </xpath>
+            
+            <!-- Add Approver field after picking_type_id -->
+            <field name="picking_type_id" position="after">
+                <field name="assigned_to" 
+                       invisible="state != 'done' or picking_type_code not in ('incoming','outgoing')"
+                       readonly="approval_state == 'approved'"
+                       required="0"/>
+            </field>
+            
+            <!-- Hidden fields for computed values -->
+            <field name="picking_type_id" position="before">
+                <field name="can_approve" invisible="1"/>
+                <field name="show_scrap_button" invisible="1"/>
+            </field>
+
+            <field name="partner_id" position="attributes">
+                <attribute name="invisible">picking_type_code not in ('incoming','outgoing')</attribute>
+            </field>
+
+            <xpath expr="//div[hasclass('o_td_label')][label[@for='partner_id']]" position="attributes">
+                <attribute name="invisible">picking_type_code not in ('incoming','outgoing')</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
+                <field name="box_code" readonly="1" column_invisible="parent.state not in ('done','assigned') or parent.picking_type_code not in ('incoming','outgoing')"/>
+            </xpath>
+
+            <!-- Tab Packing List: breakdown per box per product -->
+            <xpath expr="//notebook" position="inside">
+                <page name="packing_list"
+                      string="Packing List"
+                      invisible="picking_type_code not in ('incoming','outgoing')">
+                    <field name="packing_list_ids" readonly="1">
+                        <list>
+                            <field name="box_code" string="Box Code"/>
+                            <field name="product_id" string="Product"/>
+                            <field name="qty_packed" string="Qty"/>
+                            <field name="product_uom_id" string="Unit"/>
+                        </list>
+                    </field>
+                    <div class="o_form_label text-muted small mt-2"
+                         invisible="not packing_list_ids">
+                        <i class="fa fa-info-circle"/>
+                        Packing List bisa diubah melalui tombol <b>Packing List</b> di atas.
+                        Saat Validate, total Qty Packed per produk harus sama dengan Quantity di DO.
+                    </div>
+                    <div class="alert alert-info"
+                         invisible="packing_list_ids">
+                        <i class="fa fa-info-circle"/> Packing List belum diisi.
+                        Klik tombol <b>Packing List</b> untuk mengisi. Jika tidak diisi,
+                        validasi Qty Packed akan dilewati saat Validate.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock_picking_type_view_form_inherit" model="ir.ui.view">
+        <field name="name">stock.picking.type.view.form.inherit</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="is_intermediate_scrap"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Add button to existing form view -->
+    <record id="view_picking_form_inherit_print_labels" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.print.labels</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_print_product_labels" 
+                        string="Print Labels" 
+                        type="object" 
+                        class="btn-secondary"
+                        invisible="state not in ('assigned', 'done')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

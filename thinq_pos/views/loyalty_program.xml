@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="thinq_pos_loyalty_program_view_form" model="ir.ui.view">
+        <field name="name">thinq_pos.loyalty.program.view.form</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='date_to']" position="after">
+                <field name="is_api" invisible="program_type != 'loyalty'" />
+                <field name="amount_from" invisible="not is_api" />
+                <field name="amount_to" invisible="not is_api" />
+                <field name="check_partner_birthday" invisible="program_type == 'loyalty'" />
+                <field name="total_order_count" invisible="program_type in ('gift_card', 'ewallet')" />
+            </xpath>
+
+            <field name="applies_on" position="attributes">
+                <attribute name="groups"></attribute>
+            </field>
+
+            <!-- Birthday Threshold Settings -  notebook baru -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Birthday Settings" name="birthday_settings" invisible="not check_partner_birthday">
+                    <group>
+                        <group string="Birthday Validity Period">
+                            <field name="min_threshold_birthday" 
+                                   string="Days Before Birthday"
+                                   placeholder="e.g., 2 for H-2"
+                                   help="Number of days before birthday when promo is valid"/>
+                            <field name="max_threshold_birthday" 
+                                   string="Days After Birthday"
+                                   placeholder="e.g., 7 for H+7"
+                                   help="Number of days after birthday when promo is valid"/>
+                        </group>
+                        <group string="Examples">
+                            <div class="alert alert-info" role="alert">
+                                <ul>
+                                    <li><strong>H-2 to H+7:</strong> min=2, max=7</li>
+                                    <li><strong>H-7 to H:</strong> min=7, max=0</li>
+                                    <li><strong>H to H+7:</strong> min=0, max=7</li>
+                                    <li><strong>Birthday day only:</strong> min=0, max=0</li>
+                                </ul>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <div class="alert alert-success" role="alert">
+                            <i class="fa fa-info-circle" title="Info"/> 
+                            <strong>Active Period: </strong>
+                            <span>From H-<field name="min_threshold_birthday" readonly="1" class="oe_inline" nolabel="1"/> 
+                            to H+<field name="max_threshold_birthday" readonly="1" class="oe_inline" nolabel="1"/></span>
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Inherit Loyalty Program Form View -->
+    <record id="view_loyalty_program_form_inherit" model="ir.ui.view">
+        <field name="name">loyalty.program.form.inherit.thinq</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="priority">98</field>
+        <field name="arch" type="xml">
+            <!-- Promotion Class setelah pricelist -->
+            <xpath expr="//field[@name='pricelist_ids']" position="after">
+                <field name="promotion_class_id" 
+                       options="{'no_create': False}" 
+                       required="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Loyalty Program tree View -->
+    <record id="view_loyalty_program_tree_inherit" model="ir.ui.view">
+        <field name="name">loyalty.program.tree.inherit.thinq</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_tree"/>
+        <field name="priority">97</field>
+        <field name="arch" type="xml">
+            <!-- Promotion Class di tree view -->
+            <xpath expr="//field[@name='program_type']" position="after">
+                <field name="promotion_class_id" optional="show"/>
+                <field name="date_from" optional="show"/>
+                <field name="date_to" optional="show"/>
+                <field name="total_order_count" optional="show"/>
+                <field name="check_partner_birthday" optional="hide"/>
+                <field name="min_threshold_birthday" optional="hide" string="H-X"/>
+                <field name="max_threshold_birthday" optional="hide" string="H+X"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="loyalty_program_membership_tiers_action" model="ir.actions.act_window">
+        <field name="name">CRM - Membership Tiers</field>
+        <field name="res_model">loyalty.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_api','=',True),('program_type','=','loyalty')]</field>
+        <field name="context">{'delete': False, 'create': False}</field>
+    </record>
+
+    <menuitem id="menu_membership_tiers"
+              name="CRM - Membership Tiers"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="loyalty_program_membership_tiers_action"
+              groups="point_of_sale.group_pos_manager"
+              sequence="100"/>
+
+    <record id="loyalty_program_membership_voucher_action" model="ir.actions.act_window">
+        <field name="name">CRM - Membership Vouchers</field>
+        <field name="res_model">loyalty.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_api','=',True),('program_type','in',('promo_code','coupons'))]</field>
+        <field name="context">{'delete': False, 'create': False}</field>
+    </record>
+
+    <menuitem id="menu_membership_vouchers"
+              name="CRM - Membership Vouchers"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="loyalty_program_membership_voucher_action"
+              groups="point_of_sale.group_pos_manager"
+              sequence="100"/>
+
+    <record id="loyalty.loyalty_program_discount_loyalty_action" model="ir.actions.act_window">
+        <field name="domain">[('is_api','=',False)]</field>
+    </record>
+
+</odoo>

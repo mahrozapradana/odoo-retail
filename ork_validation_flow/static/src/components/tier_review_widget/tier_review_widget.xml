@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+  <t t-inherit="base_tier_validation.Collapse" t-inherit-mode="extension">
+    <xpath expr="//th[@name='th_comment']" position="after">
+      <th t-if="env.debug" name="th_definition_id" class="text-right">Definition</th>
+      <th t-if="env.debug" name="th_flow_id" class="text-right">Flow</th>
+    </xpath>
+    <xpath expr="//td[@name='td_comment']" position="after">
+      <td t-if="env.debug" name="td_definition_id" class="text-left" t-att-title="review.definition_id &amp;&amp; review.definition_id[0] || 'N/A'">
+        <span t-out="review.definition_id &amp;&amp; review.definition_id[1] || 'N/A'"/>
+      </td>
+      <td t-if="env.debug" name="td_flow_id" class="text-left" t-att-title="review.flow_id &amp;&amp; review.flow_id[0] || 'N/A'">
+        <span t-out="review.flow_id &amp;&amp; review.flow_id[1] || 'N/A'"/>
+      </td>
+    </xpath>
+  </t>
+</templates>

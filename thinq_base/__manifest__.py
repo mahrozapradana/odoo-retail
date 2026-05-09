@@ -1,0 +1,47 @@
+{
+    'name': 'Thinq - Base Customization for Kacamatamoo',
+    'version': '1.0',
+    'description': 'Base customization for Thinq module in Kacamatamoo',
+    'summary': 'Base customization for Thinq module in Kacamatamoo',
+    'author': 'Thinq Technology',
+    'website': 'https://thinq-tech.id',
+    'license': 'LGPL-3',
+    'category': 'custom',
+    'depends': [
+        'base',
+        'product',
+        'contacts',
+        'base_phone',
+        'base_user_role',
+        'web_map',
+        'auditlog',
+        'login_user_detail',
+        'purchase_request',
+        'auth_session_timeout',
+        'stock_no_negative',
+        'hia_user_login_status',
+        'analytic',
+        'prt_report_attachment_preview',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'wizard/change_role.xml',
+        'wizard/multiple_search.xml',
+        'wizard/menu_search.xml',
+        'views/res_users.xml',
+        'views/res_city.xml',
+        'views/res_partner.xml',
+        'views/product_pricelist_item.xml',
+        'views/menu.xml',
+        'views/ecommerce_master.xml',
+        'views/product_template.xml',
+        'views/res_company.xml',
+    ],
+    'demo': [
+    ],
+    'auto_install': False,
+    'application': False,
+    'assets': {
+        
+    }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    
+    <!-- Override button template untuk custom list view -->
+    <t t-name="thinq_inventory_adjustment.BarcodeScannerListView.Buttons"
+       t-inherit="web.ListView.Buttons"
+       t-inherit-mode="primary">
+        <xpath expr="." position="inside">
+            <!-- Custom Barcode Scanner Button -->
+            <button t-if="props.context and props.context.adjustment_id"
+                    class="btn btn-secondary o_list_button_barcode_scanner ms-2" 
+                    type="button" 
+                    t-on-click.stop="() => this.onClickBarcodeScanner()"
+                    title="Scan Barcode">
+                <i class="fa fa-barcode"/> Scan Barcode
+            </button>
+        </xpath>
+    </t>
+
+</templates>

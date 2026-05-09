@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Definisikan Tree View secara terpisah -->
+    <record id="barcode_scanner_wizard_line_tree" model="ir.ui.view">
+        <field name="name">barcode.scanner.wizard.line.tree</field>
+        <field name="model">barcode.scanner.wizard.line</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="false" delete="false">
+                <field name="product_id" readonly="1"/>
+                <field name="location_id" readonly="1"/>
+                <field name="on_hand" readonly="1"/>
+                <field name="counted_qty" readonly="1"/>
+                <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="barcode_scanner_wizard_form" model="ir.ui.view">
+        <field name="name">barcode.scanner.wizard.form</field>
+        <field name="model">barcode.scanner.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Scan Barcode">
+                <group>
+                    <field name="adjustment_id" invisible="1"/>
+                    <field name="barcode" placeholder="Scan or enter product barcode..." autofocus="1"/>
+                    <field name="product_id" invisible="not product_id"/>
+                    <field name="location_id" invisible="1"/>
+                    <field name="counted_qty" invisible="not product_id"/>
+                    <field name="message" invisible="not message" 
+                        widget="html" 
+                        class="text-info"/>
+                </group>
+                
+                <!-- Tabel Scanned Products -->
+                <notebook>
+                    <page string="Scanned Products" invisible="not scanned_line_ids">
+                        <field name="scanned_line_ids" nolabel="1"/>
+                    </page>
+                </notebook>
+                
+                <footer>
+                    <button string="Add to Count" 
+                        name="action_add_count" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="not product_id"/>
+                    <button string="Scan Another" 
+                        name="action_scan_another" 
+                        type="object" 
+                        class="btn-secondary"
+                        invisible="not product_id"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- <record id="action_barcode_scanner_wizard" model="ir.actions.act_window">
+        <field name="name">Scan Barcodexx</field>
+        <field name="res_model">barcode.scanner.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_stock_inventory_adjustment_count"/>
+    </record> -->
+</odoo>

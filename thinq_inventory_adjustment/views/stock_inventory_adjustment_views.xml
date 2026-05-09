@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+
+        <record id="stock_inventory_adjustment_view_form" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.view.form</field>
+            <field name="model">stock.inventory.adjustment</field>
+            <field name="arch" type="xml">
+                <form string="Inventory Adjustment">
+                    <header>
+                        <button string="Starting Adjustment" name="action_in_progress" type="object" class="oe_highlight" invisible="state != 'draft'" confirm="Are you sure want to start this operation?"/>
+                        <button string="Start Counting" name="action_start_counting" type="object" invisible="state != 'in_progress' or sub_state" class="oe_highlight"/>
+                        <button string="Proceed Adjustment" name="action_proceed" type="object" invisible="state != 'in_progress' or sub_state != 'count'" class="oe_highlight" confirm="Are you sure want to proceed this operartion?"/>
+                        <button string="Confirm Different" name="action_confirm_different" invisible="state != 'in_progress' or sub_state != 'waiting'" type="object" class="oe_highlight" confirm="Are you sure want to confirm different? Final result will be created after this."/>
+                        <button string="Recount" name="action_recount" invisible="state != 'in_progress' or sub_state != 'waiting'" type="object" class="oe_highlight" confirm="Are you sure want to recount this operartion?"/>
+                        <button string="Confirm Recount" name="action_confirm_recount" invisible="state != 'in_progress' or sub_state != 'recount'" type="object" class="oe_highlight" confirm="Are you sure want to confirm recount and proceed to final?"/>
+                        <button string="Adjustment &amp; Posting" name="action_done" type="object" class="oe_highlight" invisible="state != 'in_progress' or sub_state != 'final'" groups="thinq_inventory_adjustment.group_internal_audit" context="{'adjustment_posting': True}"/>
+                        <button string="Adjustment" name="action_done" type="object" class="oe_highlight" invisible="state != 'in_progress' or sub_state != 'final'" groups="thinq_inventory_adjustment.group_non_internal_audit" context="{'adjustment': True}"/>
+                        <button string="Cancel" name="action_cancel" type="object" invisible="state != 'in_progress'" confirm="Are you sure want to cancel this operartion?"/>
+                        <button string="Reset to Draft" name="action_draft" type="object" invisible="state != 'cancel'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-danger" role="alert" style="font-style: italic;" invisible="state != 'in_progress' or sub_state != 'waiting'">
+                            <i class="fa fa-exclamation-triangle me-2 mt-1" aria-hidden="true"></i>
+                            Terdapat selisih dari hasil Stock Opname Anda!<br/>
+                            Silahkan tinjau kembali daftar selisih pada tab <strong>"Different List"</strong>. Jika ingin menyesuaikan kembali silahkan klik <strong>"Recount"</strong>.<br/>
+                            Jika sudah sesuai, silahkan lanjutkan proses penyesuaian stok dengan menekan tombol <strong>"Confirm Different"</strong>.
+                        </div>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_count_list" type="object" class="oe_stat_button" icon="fa-cubes" invisible="sub_state not in ('count')">
+                                <field name="adjustment_count" string="Count List" widget="statinfo"/>
+                            </button>
+                            <button name="action_view_different_list" type="object" class="oe_stat_button" icon="fa-exclamation-circle" invisible="state != 'in_progress' or sub_state != 'waiting'">
+                                <field name="different_count" string="Different List" widget="statinfo"/>
+                            </button>
+                            <button name="action_view_recount_list" type="object" class="oe_stat_button" icon="fa-refresh" invisible="state != 'in_progress' or sub_state != 'recount'">
+                                <field name="different_count" string="Recount List" widget="statinfo"/>
+                            </button>
+                            <button name="action_view_final_list" type="object" class="oe_stat_button" icon="fa-check-square" invisible="sub_state not in ('final')">
+                                <field name="adjustment_count" string="Final List" widget="statinfo"/>
+                            </button>
+                            <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-exchange" invisible="move_count == 0">
+                                <field name="move_count" string="Stock Movements" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <div class="float-end">
+                            <field name="sub_state" 
+                                widget="badge"
+                                decoration-warning="sub_state == 'recount'"
+                                decoration-info="sub_state == 'count'"
+                                decoration-danger="sub_state == 'waiting'"
+                                decoration-success="sub_state == 'final'"
+                                invisible="state != 'in_progress'"
+                            />
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" class="oe_inline"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="adjustment_date" readonly="state != 'draft'"/>
+                                <field name="location_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                                <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                                <field name="note" readonly="state != 'draft'"/>
+                            </group>
+    
+                            <group>
+                                <field name="type" widget="radio" readonly="state != 'draft'"/>
+                                <field name="random_count" readonly="state != 'draft'" required="type == 'random'" invisible="type != 'random'"/>
+                                <field name="product_ids" invisible="1" widget="many2many_tags" readonly="1" force_save="1"/> <!-- required="type == 'random'" invisible="type != 'random'" -->
+                                <field name="date_from" string="Period" widget="daterange" required="type == 'move'" invisible="type != 'move'" options="{'end_date_field': 'date_to', 'always_range': '1'}"  readonly="state != 'draft'"/>
+                                <field name="date_to" invisible="1" groups="base.group_no_one" readonly="state != 'draft'"/>
+                                <field name="hide_zero_stock" readonly="state != 'draft'"/>
+                            </group>
+                        </group>
+                        <!-- <notebook>
+                            <page name="final_list" string="Final List" invisible="sub_state not in ('final')">
+                                <field name="count_ids" readonly="sub_state not in ('final')">
+                                    <list editable="bottom" readonly="1">
+                                        <field name="product_id"/>
+                                        <field name="location_id"/>
+                                        <field name="on_hand"/>
+                                        <field name="counted_qty"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="recount_list" string="Recount List" invisible="state != 'in_progress' or sub_state != 'recount'">
+                                <field name="different_ids">
+                                    <list editable="bottom" delete="false" create="false">
+                                        <field name="product_id" readonly="1"/>
+                                        <field name="location_id" readonly="1"/>
+                                        <field name="on_hand" readonly="1"/>
+                                        <field name="counted_qty"/>
+                                        <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="different_list" string="Different List" invisible="state != 'in_progress' or sub_state != 'waiting'">
+                                <field name="different_ids" readonly="1">
+                                    <list editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="location_id"/>
+                                        <field name="on_hand"/>
+                                        <field name="counted_qty"/>
+                                        <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="count_list" string="Count List" invisible="sub_state not in ('count')">
+                                <field name="count_ids" readonly="sub_state not in ('count')">
+                                    <list editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="location_id"/>
+                                        <field name="on_hand" readonly="1"/>
+                                        <field name="counted_qty"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook> -->
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="stock_inventory_adjustment_view_list" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.view.list</field>
+            <field name="model">stock.inventory.adjustment</field>
+            <field name="arch" type="xml">
+                <list string="Inventory Adjustments">
+                    <field name="name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="type"/>
+                    <field name="sub_state"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_stock_inventory_adjustment" model="ir.actions.act_window">
+            <field name="name">Inventory Adjustments</field>
+            <field name="res_model">stock.inventory.adjustment</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p>Create and manage Inventory Adjustments.</p>
+            </field>
+        </record>
+
+        <!-- count list -->
+        <record id="stock_inventory_adjustment_count_view_list" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.count.view.list</field>
+            <field name="model">stock.inventory.adjustment.count</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" open_form_view="false" js_class="barcode_scanner_list">
+                    <field name="product_id" readonly="generated"/>
+                    <field name="location_id" readonly="generated"/>
+                    <!-- <field name="on_hand" readonly="1"/> -->
+                    <field name="counted_qty" />
+                    <!-- <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/> -->
+                    <field name="generated" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="stock_inventory_adjustment_count_view_search" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.count.view.search</field>
+            <field name="model">stock.inventory.adjustment.count</field>
+            <field name="arch" type="xml">
+                <search string="Count List">
+                    <field name="product_id"/>
+                    <field name="categ_id"/>
+                    <field name="location_id"/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_by_categ_id" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                        <filter name="group_by_product_id" string="Product" context="{'group_by': 'product_id'}"/>
+                        <filter name="group_by_location_id" string="Location" context="{'group_by': 'location_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="stock_inventory_adjustment_count_action" model="ir.actions.act_window">
+            <field name="name">Count List</field>
+            <field name="res_model">stock.inventory.adjustment.count</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="stock_inventory_adjustment_count_view_list"/>
+        </record>
+
+        <!-- Final List -->
+        <record id="stock_inventory_adjustment_final_view_list" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.final.view.list</field>
+            <field name="model">stock.inventory.adjustment.count</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" create="false" delete="false" edit="false" open_form_view="false">
+                    <field name="product_id"/>
+                    <field name="location_id"/>
+                    <field name="on_hand" readonly="1"/>
+                    <field name="counted_qty"/>
+                    <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/>
+                    <field name="generated" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="stock_inventory_adjustment_final_action" model="ir.actions.act_window">
+            <field name="name">Final List</field>
+            <field name="res_model">stock.inventory.adjustment.count</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="stock_inventory_adjustment_final_view_list"/>
+        </record>
+
+        <!-- Different List -->
+        <record id="stock_inventory_adjustment_different_view_list" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.different.view.list</field>
+            <field name="model">stock.inventory.adjustment.different</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" create="false" delete="false" edit="false" open_form_view="false">
+                    <field name="product_id"/>
+                    <field name="location_id"/>
+                    <field name="on_hand" readonly="1"/>
+                    <field name="counted_qty"/>
+                    <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="stock_inventory_adjustment_different_action" model="ir.actions.act_window">
+            <field name="name">Different List</field>
+            <field name="res_model">stock.inventory.adjustment.different</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="stock_inventory_adjustment_different_view_list"/>
+        </record>
+
+        <!-- Recount -->
+        <record id="stock_inventory_adjustment_recount_view_list" model="ir.ui.view">
+            <field name="name">stock.inventory.adjustment.recount.view.list</field>
+            <field name="model">stock.inventory.adjustment.different</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" create="false" delete="false" open_form_view="false">
+                    <field name="product_id" readonly="1"/>
+                    <field name="location_id" readonly="1"/>
+                    <!-- <field name="on_hand" readonly="1"/> -->
+                    <field name="counted_qty"/>
+                    <!-- <field name="different_qty" decoration-danger="different_qty &lt; 0" decoration-success="different_qty &gt; 0"/> -->
+                </list>
+            </field>
+        </record>
+
+        <record id="stock_inventory_adjustment_recount_action" model="ir.actions.act_window">
+            <field name="name">Recount List</field>
+            <field name="res_model">stock.inventory.adjustment.different</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="stock_inventory_adjustment_recount_view_list"/>
+        </record>
+
+    </data>
+
+</odoo>

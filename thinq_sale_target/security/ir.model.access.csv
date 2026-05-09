@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_target_manager,Sale Target Access for Manager: CRUD,model_sale_target,thinq_sale_target.group_sales_target_manager,1,1,1,1
+access_sales_target_user,Sale Target Access for User: R,model_sale_target,thinq_sale_target.group_sales_target_user,1,0,0,0
+access_sale_target_report_manager,Sale Target Report Access for Manager: R,model_sale_target_report,thinq_sale_target.group_sales_target_manager,1,0,0,0
+access_sale_target_report_user,Sale Target Report Access for User: R,model_sale_target_report,thinq_sale_target.group_sales_target_user,1,0,0,0

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="view_master_ecommerce_form" model="ir.ui.view">
+            <field name="name">master.ecommerce.form</field>
+            <field name="model">master.ecommerce</field>
+            <field name="arch" type="xml">
+                <form string="Master E-Commerce">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_master_ecommerce_tree" model="ir.ui.view">
+            <field name="name">master.ecommerce.list</field>
+            <field name="model">master.ecommerce</field>
+            <field name="arch" type="xml">
+                <list string="Master E-Commerce">
+                    <field name="name"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_master_ecommerce_list" model="ir.actions.act_window">
+             <field name="name">Master E-Commerce</field>
+             <field name="res_model">master.ecommerce</field>
+             <field name="view_mode">list,form</field>
+        </record>
+
+</odoo>

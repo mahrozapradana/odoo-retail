@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_loyalty_card_search_coupon_report" model="ir.ui.view">
+            <field name="name">loyalty.card.view.search.coupon.report</field>
+            <field name="model">loyalty.card</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="code"/>
+                    <field name="partner_id"/>
+                    <field name="program_id"/>
+                    <separator/>
+                    <filter name="active" string="Active"
+                            domain="['&amp;', ('program_id.active', '=', True), '&amp;', ('points', '&gt;', 0), '|', ('expiration_date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('expiration_date', '=', False)]"/>
+                    <filter name="inactive" string="Inactive"
+                            domain="['|', ('program_id.active', '=', False), '|', ('points', '&lt;=', 0), ('expiration_date', '&lt;', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                    <separator/>
+                    <filter name="groupby_program_id" string="Group by Program" context="{'group_by': 'program_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_loyalty_coupon_report" model="ir.actions.act_window">
+            <field name="name">Coupon &amp; Report</field>
+            <field name="res_model">loyalty.card</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_loyalty_card_search_coupon_report"/>
+            <field name="context">{'search_default_groupby_program_id': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Review coupons generated across every loyalty program.
+                </p>
+                <p>
+                    Group coupons by their program to quickly audit each promotion.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_loyalty_coupon_report"
+                  name="Coupon &amp; Report"
+                  parent="point_of_sale.pos_config_menu_catalog"
+                  sequence="99"
+                  groups="point_of_sale.group_pos_manager"
+                  action="action_loyalty_coupon_report"/>
+
+    </data>
+</odoo>

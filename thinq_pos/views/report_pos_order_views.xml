@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_report_pos_order_pivot_inherit" model="ir.ui.view">
+            <field name="name">report.pos.order.pivot.inherit</field>
+            <field name="model">report.pos.order</field>
+            <field name="inherit_id" ref="point_of_sale.view_report_pos_order_pivot"/>
+            <field name="arch" type="xml">
+                <!-- cari di dalam measures atau pivot root -->
+                <pivot position="inside">
+                    <field name="margin" type="measure" invisible="1"/>
+                </pivot>
+            </field>
+        </record>
+
+    </data>
+</odoo>

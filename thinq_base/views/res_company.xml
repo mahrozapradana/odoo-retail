@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="thinq_inherit_view_company_form" model="ir.ui.view">
+            <field name="name">thinq.inherit.res.company.form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="company_latitude"/>
+                    <field name="company_longitude"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="thinq_inherit_view_company_tree" model="ir.ui.view">
+            <field name="name">thinq.inherit.res.company.list</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="company_latitude" optional="show"/>
+                    <field name="company_longitude" optional="show"/>
+                </xpath>
+                <xpath expr="//field[@name='child_ids']" position="after">
+                    <field name="company_address_complete" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    
+    </data>
+</odoo>

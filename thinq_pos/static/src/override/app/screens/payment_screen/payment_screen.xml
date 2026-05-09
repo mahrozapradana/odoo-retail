@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('js_invoice')]" position="attributes">
+            <attribute name="disabled">1</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('js_invoice')]/span" position="replace">
+            <span><i class="fa fa-file-text-o me-2" />Post</span>
+        </xpath>
+    </t>
+    <t t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('paymentmethods-container')]" position="attributes">
+            <attribute name="style">overflow-y: auto !important;</attribute>
+        </xpath>
+    </t>
+    <t t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-summary')]" position="replace"></xpath>
+        <xpath expr="//div[hasclass('center-content')]" position="inside">
+            <div class="pos-pdf-preview d-flex flex-column flex-grow-1" t-if="state.pdfSrc" style="position: relative;">
+                <iframe name="Sales Receipt" title="Sales Receipt" t-att-src="state.pdfSrc + '#toolbar=0&amp;zoom=50'"
+                    style="width:100%; height:100%; border:1px solid #ccc;">
+                </iframe>
+                <!-- Overlay to block right-click -->
+                <div style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:9999;"
+                    oncontextmenu="return false;">
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-inherit="point_of_sale.PaymentScreenStatus" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-status-container')]" position="attributes">
+            <attribute name="class">payment-status-container d-flex flex-column-reverse flex-lg-row justify-content-between pe-4 me-2</attribute>
+        </xpath>
+    </t>
+
+    <t t-inherit="point_of_sale.PaymentScreenPaymentLines" t-inherit-mode="extension">
+        <!-- selected -->
+        <xpath expr="//t[@t-if='line.isSelected()']//div[contains(@class,'payment-infos')]"
+            position="attributes">
+            <attribute name="class">
+                payment-infos d-flex align-items-center justify-content-between flex-grow-1 px-3 py-3 text-truncate cursor-pointer
+            </attribute>
+        </xpath>
+
+        <!-- unselected -->
+        <xpath expr="//t[@t-else]//div[contains(@class,'payment-infos')]"
+            position="attributes">
+            <attribute name="class">
+                payment-infos d-flex align-items-center justify-content-between flex-grow-1 px-3 py-3 text-truncate cursor-pointer
+            </attribute>
+        </xpath>
+    </t>
+
+
+    <t t-inherit="point_of_sale.PaymentScreenDue" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('total')]" position="replace">
+            <div class="d-flex flex-row gap-5 p-2">
+                <t t-if="!ui.isSmall">
+                    <div class="d-flex flex-grow-1 flex-column overflow-y-auto gap-1">
+                        <PaymentScreenStatus order="currentOrder" />
+                        <PaymentScreenPaymentLines
+                            paymentLines="paymentLines"
+                            deleteLine.bind="deletePaymentLine"
+                            sendForceDone.bind="sendForceDone"
+                            sendPaymentReverse.bind="sendPaymentReverse"
+                            sendPaymentCancel.bind="sendPaymentCancel"
+                            sendPaymentRequest.bind="sendPaymentRequest"
+                            selectLine.bind="selectPaymentLine"
+                            updateSelectedPaymentline.bind="updateSelectedPaymentline" />
+                    </div>
+                </t>
+                <div class="total text-end py-2 py-lg-4 text-success">
+                    <t t-esc="this.env.utils.formatCurrency(currentOrder.getTotalDue())" />
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

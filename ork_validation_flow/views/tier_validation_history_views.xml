@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <record id="list_tier_validation_history" model="ir.ui.view">
+    <field name="name">Tier Validation History List View</field>
+    <field name="model">tier.validation.history</field>
+    <field name="arch" type="xml">
+      <list string="Tier Validation History" decoration-success="status == 'approved'"
+        decoration-danger="status == 'rejected'">
+        <field name="reviewed_date" column_invisible="1"/>
+        <field name="reviewed_formated_date" string="Validated at"/>
+        <field name="name"/>
+        <field name="flow_names" string="Flows"/>
+        <field name="flow_id" optional="hide"/>
+        <field name="display_status" string="Status"/>
+        <field name="model" optional="hide"/>
+        <field name="res_id"/>
+        <field name="definition_id" optional="hide"/>
+        <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+        <field name="requested_by"/>
+        <field name="requested_formated_date" string="Requested at" optional="hide"/>
+        <field name="done_by"/>
+        <field name="comment"/>
+        <field name="sequence" column_invisible="1"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="form_tier_validation_history" model="ir.ui.view">
+    <field name="name">Tier_validation_history Form View</field>
+    <field name="model">tier.validation.history</field>
+    <field name="arch" type="xml">
+      <form string="Tier_validation_history">
+        <sheet>
+          <div class="oe_title">
+            <label for="name" class="oe_edit_only"/>
+            <h1>
+              <field name="name"/>
+            </h1>
+          </div>
+          <group>
+            <group>
+              <field name="display_status" string="Status"/>
+              <field name="flow_id" optional="hide"/>
+              <field name="flow_names"/>
+              <field name="requested_by"/>
+              <field name="requested_formated_date" string="Requested at"/>
+              <field name="done_by"/>
+              <field name="reviewed_formated_date" string="Validated at"/>
+              <field name="comment"/>
+            </group>
+            <group>
+              <field name="model" invisible="1"/>
+              <field name="res_id"/>
+              <field name="definition_id" invisible="1"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

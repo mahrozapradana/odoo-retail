@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="0">
+    
+        <record id="class_buddie" model="pos.promotion.class">
+            <field name="name">Buddie</field>
+            <field name="description">Promotion for buddie</field>
+        </record>
+
+        <record id="class_bestie" model="pos.promotion.class">
+            <field name="name">Bestie</field>
+            <field name="description">Promotion for bestie</field>
+        </record>
+
+        <record id="class_mooie" model="pos.promotion.class">
+            <field name="name">Mooie</field>
+            <field name="description">Promotion for mooie</field>
+        </record>
+
+        <record id="class_first_login" model="pos.promotion.class">
+            <field name="name">First Login</field>
+            <field name="description">Promotion for first login in CRM Mobile Apps</field>
+        </record>
+
+        <record id="class_membership_birthday" model="pos.promotion.class">
+            <field name="name">Membership Birthday</field>
+            <field name="description">Promotion for membership birthday</field>
+        </record>
+    
+    </data>
+    
+
+</odoo>

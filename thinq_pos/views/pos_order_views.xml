@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_pos_order_form_inherit_refraction" model="ir.ui.view">
+            <field name="name">pos.order.form.inherit.refraction</field>
+            <field name="model">pos.order</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="after">
+                    <div class="float-end">
+                        <field name="picked_up_state" 
+                            widget="badge"
+                            decoration-success="picked_up_state == 'done'"
+                            decoration-muted="picked_up_state == 'draft'"
+                            decoration-warning="picked_up_state == 'partially'"
+                            invisible="amount_total &lt; 0"
+                        />
+                    </div>
+                </xpath>
+                <button name="refund" position="after">
+                    <button string="Picked Up All" name="picked_up_all" type="object" class="oe_highlight" invisible="amount_total &lt; 0 or picked_up_state == 'done' or state in ('draft','cancel')"/>
+                </button>
+                <xpath expr="//notebook//page[@name='products']" position="after">
+                    <page string="Lens Prescriptions" name="lens_prescriptions">
+                        <field name="refraction_line_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="name" readonly="1" force_save="1"/>
+                                <field name="side" readonly="1" force_save="1"/>
+                                <field name="frame_name" readonly="1" force_save="1"/>
+                                <field name="vitrum_spher" 
+                                       required="1"
+                                       widget="float_with_sign"
+                                       options="{'sign_format': True}"/>
+                                <field name="vitrum_cylndr" 
+                                       required="1"
+                                       widget="float_with_sign"
+                                       options="{'sign_format': True}"/>
+                                <field name="axis" required="1"/>
+                                <field name="prima_basis"/>
+                                <field name="add" 
+                                       required="1"
+                                       widget="float_with_plus"
+                                       options="{'plus_format': True}"/>
+                                <field name="pd" string="NPD" required="1"/>
+                                <field name="erc"/>
+                                <field name="ocular_dominance"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+                
+                <xpath expr="//field[@name='lines']/list/field[@name='product_id']" position="before">
+                    <field name="picked_up" class="thinq_pos_picked_up_checkbox" optional="show" column_invisible="parent.amount_total &lt; 0" readonly="picked_lock" force_save="1" invisible="not can_be_picked_up"/>
+                    <field name="picked_date" optional="show" column_invisible="parent.amount_total &lt; 0" readonly="1" force_save="1" invisible="not can_be_picked_up"/>
+                    <field name="picked_lock" column_invisible="1" readonly="1" force_save="1"/>
+                </xpath>
+                <xpath expr="//field[@name='lines']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+                <xpath expr="//field[@name='lines']/list" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                    <attribute name="delete">false</attribute>
+                    <attribute name="create">false</attribute>
+                </xpath>
+                <xpath expr="//field[@name='lines']/list/field[@name='product_id']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+                
+                <xpath expr="//field[@name='lines']/list/field[@name='qty']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+                
+                <xpath expr="//field[@name='lines']/list/field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+                
+                <xpath expr="//field[@name='lines']/list/field[@name='tax_ids_after_fiscal_position']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='lines']/list/field[@name='full_product_name']" position="attributes">
+                    <attribute name="optional">show</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="point_of_sale.action_report_pos_order_all" model="ir.actions.act_window">
+            <field name="view_mode">pivot,graph</field>
+        </record>
+
+        <record id="view_pos_order_search_inherit_fav_option_filter" model="ir.ui.view">
+            <field name="name">pos.order.list.select.inherit.fav.option</field>
+            <field name="model">pos.order</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='cancelled']" position="after">
+                    <separator/>
+                    <filter string="Sales " name="sales_pos_order" 
+                            domain="[('lines.refunded_orderline_id', '=', False), ('lines.is_reward_line','=',False)]"/>
+                    <filter string="Refunded Order" name="refunded_order" domain="[('lines.refunded_orderline_id', '!=', False)]"/>
+                    <filter string="Discount" name="discount_pos_order" 
+                            domain="[('lines.reward_id','!=',False),('lines.is_reward_line','!=',False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

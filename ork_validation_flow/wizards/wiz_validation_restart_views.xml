@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_restart_validation_wizard_form" model="ir.ui.view">
+    <field name="name">wiz.validation.restart.form</field>
+    <field name="model">wiz.validation.restart</field>
+    <field name="arch" type="xml">
+      <form string="Restart Validation">
+        <group>
+          <div class="alert alert-warning" role="alert">
+            <p>
+              <strong>Warning:</strong>
+              This action will delete the reviews listed below and restart the validation process for the current flow.
+            </p>
+            <p>
+              <strong>Note:</strong>
+              Reviews from other validation flows are preserved and will not be deleted.
+            </p>
+          </div>
+          <field name="flow_display" readonly="1" />
+        </group>
+        <group string="Reviews to be Deleted">
+          <field name="review_ids" nolabel="1" readonly="1">
+            <list create="false" edit="false" delete="false">
+              <field name="definition_id" string="Definition" />
+              <field name="flow_id" string="Flow" />
+              <field name="status" string="Status" />
+              <field name="todo_by" />
+              <field name="sequence" string="Sequence" />
+            </list>
+          </field>
+        </group>
+        <footer>
+          <button name="action_confirm_restart" string="Confirm Restart" type="object" class="btn-primary" />
+          <button string="Cancel" class="btn-secondary" special="cancel" />
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

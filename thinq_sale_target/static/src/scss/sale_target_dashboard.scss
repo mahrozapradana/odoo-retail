@@ -1,0 +1,483 @@
+// ============================================================
+// Thinq Sales Target Dashboard — SCSS
+// ============================================================
+
+// ---- Variables -------------------------------------------------
+$st-bg:          #f4f6f9;
+$st-card-bg:     #ffffff;
+$st-border:      #e2e8f0;
+$st-shadow:      0 2px 8px rgba(0, 0, 0, 0.07);
+$st-shadow-hover:0 4px 16px rgba(0, 0, 0, 0.12);
+
+$st-text-dark:   #1a202c;
+$st-text-mid:    #4a5568;
+$st-text-muted:  #718096;
+
+$st-green:       #1d7f64;
+$st-green-light: #e6f4ef;
+$st-red:         #c0392b;
+$st-red-light:   #fdecea;
+
+$st-accent:      #2563eb;
+$st-accent-light:#eff6ff;
+
+$st-radius:      10px;
+$st-radius-sm:   6px;
+
+// ---- Root container --------------------------------------------
+.o_thinq_st_dashboard {
+    background: $st-bg;
+    padding: 24px;
+    height: calc(100vh - 48px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+// ---- Loading spinner -------------------------------------------
+.o_thinq_st_loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    gap: 16px;
+    color: $st-text-muted;
+    font-size: 14px;
+}
+
+.o_thinq_st_spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid $st-border;
+    border-top-color: $st-green;
+    border-radius: 50%;
+    animation: o_st_spin 0.8s linear infinite;
+}
+
+@keyframes o_st_spin {
+    to { transform: rotate(360deg); }
+}
+
+// ---- Header ----------------------------------------------------
+.o_thinq_st_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.o_thinq_st_title {
+    font-size: 20px;
+    font-weight: 700;
+    color: $st-text-dark;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .o_thinq_st_title_icon {
+        font-size: 18px;
+        color: $st-green;
+    }
+
+    .o_thinq_st_title_branch {
+        color: $st-text-mid;
+        font-weight: 500;
+    }
+}
+
+.o_thinq_st_controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.o_thinq_st_control_label {
+    font-size: 11px;
+    font-weight: 600;
+    color: $st-text-muted;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.o_thinq_st_date_input {
+    border: 1px solid $st-border;
+    border-radius: $st-radius-sm;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: $st-text-dark;
+    background: $st-card-bg;
+    cursor: pointer;
+    outline: none;
+
+    &:focus {
+        border-color: $st-green;
+        box-shadow: 0 0 0 2px rgba($st-green, 0.15);
+    }
+}
+
+.o_thinq_st_branch_select {
+    border: 1px solid $st-border;
+    border-radius: $st-radius-sm;
+    padding: 6px 28px 6px 10px;
+    font-size: 13px;
+    color: $st-text-dark;
+    background: $st-card-bg;
+    cursor: pointer;
+    outline: none;
+    appearance: auto;
+
+    &:focus {
+        border-color: $st-green;
+        box-shadow: 0 0 0 2px rgba($st-green, 0.15);
+    }
+}
+
+// ---- KPI grid --------------------------------------------------
+.o_thinq_st_kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+// ---- KPI card --------------------------------------------------
+.o_thinq_st_card {
+    background: $st-card-bg;
+    border-radius: $st-radius;
+    box-shadow: $st-shadow;
+    padding: 20px 22px;
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+        box-shadow: $st-shadow-hover;
+    }
+}
+
+.o_thinq_st_card_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.o_thinq_st_card_title {
+    font-size: 13px;
+    font-weight: 700;
+    color: $st-text-mid;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+// ---- Period switcher -------------------------------------------
+.o_thinq_st_period_sw {
+    display: inline-flex;
+    border: 1px solid $st-border;
+    border-radius: $st-radius-sm;
+    overflow: hidden;
+}
+
+.o_thinq_st_period_btn {
+    background: none;
+    border: none;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: $st-text-muted;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+
+    &:not(:last-child) {
+        border-right: 1px solid $st-border;
+    }
+
+    &:hover {
+        background: $st-green-light;
+        color: $st-green;
+    }
+
+    &.active {
+        background: $st-green;
+        color: #fff;
+    }
+}
+
+// ---- Clickable card body ---------------------------------------
+.o_thinq_st_card_body {
+    cursor: pointer;
+    border-radius: $st-radius-sm;
+    padding: 4px;
+    margin: -4px;
+    transition: background 0.15s;
+
+    &:hover {
+        background: $st-accent-light;
+    }
+
+    &.o_thinq_st_card_body_secondary {
+        margin-top: 10px;
+    }
+}
+
+// ---- Metric rows -----------------------------------------------
+.o_thinq_st_metric_row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+
+    &.o_thinq_st_metric_row_secondary {
+        margin-top: 14px;
+    }
+}
+
+.o_thinq_st_big_value {
+    font-size: 28px;
+    font-weight: 700;
+    color: $st-text-dark;
+    line-height: 1.1;
+
+    &.secondary {
+        font-size: 24px;
+        color: $st-text-mid;
+    }
+}
+
+.o_thinq_st_metric_sub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.o_thinq_st_metric_label {
+    font-size: 12px;
+    color: $st-text-muted;
+}
+
+// ---- % badges --------------------------------------------------
+.o_thinq_st_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 100px;
+    white-space: nowrap;
+
+    &.up {
+        color: $st-green;
+        background: $st-green-light;
+    }
+
+    &.down {
+        color: $st-red;
+        background: $st-red-light;
+    }
+}
+
+// ---- Target achievement section --------------------------------
+.o_thinq_st_target_section {
+    background: $st-card-bg;
+    border-radius: $st-radius;
+    box-shadow: $st-shadow;
+    padding: 20px 22px;
+}
+
+.o_thinq_st_target_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.o_thinq_st_target_label {
+    font-size: 13px;
+    font-weight: 700;
+    color: $st-text-mid;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.o_thinq_st_target_pct {
+    font-size: 16px;
+    font-weight: 700;
+    color: $st-green;
+}
+
+.o_thinq_st_target_track {
+    height: 10px;
+    background: $st-border;
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.o_thinq_st_target_fill {
+    height: 100%;
+    background: linear-gradient(90deg, $st-green, lighten($st-green, 15%));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    max-width: 100%;
+}
+
+.o_thinq_st_target_values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: $st-text-muted;
+
+    strong {
+        color: $st-text-dark;
+        font-weight: 600;
+    }
+}
+
+// ---- Branch comparison section ---------------------------------
+.o_thinq_st_branch_cmp {
+    background: $st-card-bg;
+    border-radius: $st-radius;
+    box-shadow: $st-shadow;
+    padding: 20px 22px;
+    margin-top: 16px;
+}
+
+.o_thinq_st_bc_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.o_thinq_st_bc_title {
+    font-size: 13px;
+    font-weight: 700;
+    color: $st-text-mid;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.o_thinq_st_bc_row {
+    display: grid;
+    grid-template-columns: 160px 1fr 220px 64px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid $st-border;
+
+    &:last-child { border-bottom: none; }
+}
+
+.o_thinq_st_bc_name {
+    font-size: 13px;
+    font-weight: 600;
+    color: $st-text-dark;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_thinq_st_bc_track {
+    height: 10px;
+    background: $st-border;
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.o_thinq_st_bc_fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    max-width: 100%;
+
+    &.green  { background: linear-gradient(90deg, $st-green, lighten($st-green, 15%)); }
+    &.blue   { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    &.orange { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    &.red    { background: linear-gradient(90deg, $st-red, lighten($st-red, 15%)); }
+}
+
+.o_thinq_st_bc_vals {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    justify-content: flex-end;
+}
+
+.o_thinq_st_bc_achieve {
+    font-weight: 600;
+    color: $st-text-dark;
+}
+
+.o_thinq_st_bc_sep {
+    color: $st-text-muted;
+}
+
+.o_thinq_st_bc_target {
+    color: $st-text-muted;
+}
+
+.o_thinq_st_bc_pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: $st-green;
+    text-align: right;
+    white-space: nowrap;
+}
+
+// ---- Responsive ------------------------------------------------
+@media (max-width: 1100px) {
+    .o_thinq_st_kpi_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .o_thinq_st_kpi_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .o_thinq_st_bc_row {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .o_thinq_st_bc_track { grid-column: 1 / -1; }
+
+    .o_thinq_st_bc_vals { justify-content: flex-start; }
+}
+
+@media (max-width: 600px) {
+    .o_thinq_st_dashboard {
+        padding: 16px;
+    }
+
+    .o_thinq_st_header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .o_thinq_st_controls {
+        width: 100%;
+    }
+
+    .o_thinq_st_date_input,
+    .o_thinq_st_branch_select {
+        width: 100%;
+    }
+
+    .o_thinq_st_big_value {
+        font-size: 22px;
+
+        &.secondary {
+            font-size: 20px;
+        }
+    }
+}

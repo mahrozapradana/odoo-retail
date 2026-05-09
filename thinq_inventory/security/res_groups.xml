@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Kategori khusus untuk Product Parent -->
+    <record id="module_category_product_parent" model="ir.module.category">
+        <field name="name">Product Parent</field>
+        <field name="parent_id" ref="base.module_category_inventory"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_product_parent_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="thinq_inventory.module_category_product_parent"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_product_parent_administrator" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="thinq_inventory.module_category_product_parent"/>
+        <field name="implied_ids" eval="[(4, ref('thinq_inventory.group_product_parent_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

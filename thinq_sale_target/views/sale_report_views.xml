@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <record id="search_sale_report" model="ir.ui.view">
+    <field name="name">Sale_report Search View</field>
+    <field name="model">sale.report</field>
+    <field name="inherit_id" ref="sale.view_order_product_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//filter[@name='product_tmpl_id']" position="replace">
+        <filter name="group_by_product_tmpl_id" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

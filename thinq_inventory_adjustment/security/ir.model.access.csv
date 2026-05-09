@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_inventory_adjustment_user,Inventory Adjustment : CRU,model_stock_inventory_adjustment,stock.group_stock_user,1,1,1,0
+access_stock_inventory_adjustment_mgr,Inventory Adjustment : CRUD,model_stock_inventory_adjustment,stock.group_stock_manager,1,1,1,1
+access_stock_inventory_adjustment_count_user,Inventory Adjustment Count Line : CRUD,model_stock_inventory_adjustment_count,stock.group_stock_user,1,1,1,1
+access_stock_inventory_adjustment_different_user,Inventory Adjustment Different Line : CRUD,model_stock_inventory_adjustment_different,stock.group_stock_user,1,1,1,1
+access_barcode_scanner_wizard_user,barcode.scanner.wizard.user,model_barcode_scanner_wizard,base.group_user,1,1,1,1
+access_barcode_scanner_wizard_line_user,barcode.scanner.wizard.line.user,model_barcode_scanner_wizard_line,base.group_user,1,1,1,1

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_deliveryslip_custom">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="picking">
+                    <div class="article o_report_layout_standard" style="font-family: Arial, sans-serif; font-size: 10pt; color: #222; padding: 30px 40px;">
+
+                        <style>
+                            .ds-header { display: table; width: 100%; margin-bottom: 30px; }
+                            .ds-header-left { display: table-cell; width: 55%; vertical-align: top; }
+                            .ds-header-right { display: table-cell; width: 45%; vertical-align: top; text-align: right; }
+                            .ds-logo { max-height: 60px; max-width: 180px; display: block; margin-bottom: 10px; }
+                            .ds-company-name { font-weight: bold; font-size: 10pt; margin-bottom: 3px; }
+                            .ds-company-addr { font-size: 9pt; line-height: 1.6; color: #333; }
+                            .ds-delivery-label { font-weight: bold; font-size: 9pt; margin-bottom: 4px; }
+                            .ds-delivery-addr { font-size: 9pt; line-height: 1.6; color: #333; }
+                            .ds-picking-number { font-size: 22pt; font-weight: bold; margin: 0 0 12px 0; }
+                            .ds-info-bar { display: table; width: 100%; margin-bottom: 20px; }
+                            .ds-info-cell { display: table-cell; padding-right: 50px; vertical-align: top; }
+                            .ds-info-label { font-weight: bold; font-size: 9pt; margin-bottom: 1px; }
+                            .ds-info-value { font-size: 9pt; }
+
+                            /* Tabel umum */
+                            .ds-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 10pt;
+                            }
+                            .ds-table thead th {
+                                border-bottom: 1.5px solid #222 !important;
+                                padding: 5px 8px;
+                                font-weight: bold;
+                                text-align: left;
+                            }
+                            .ds-table thead th.r { text-align: right; }
+
+                            /* Hapus semua border dari semua cell */
+                            .ds-table td,
+                            .ds-table th {
+                                border: none !important;
+                            }
+
+                            /* Box header row */
+                            .ds-table tr.box-row td {
+                                padding: 14px 8px 1px 8px;
+                                font-weight: normal;
+                                color: #222;
+                            }
+                            /* Product row dalam box */
+                            .ds-table tr.prod-row td {
+                                padding: 1px 8px;
+                                vertical-align: top;
+                            }
+                            .ds-table tr.prod-row td.r {
+                                text-align: right;
+                                white-space: nowrap;
+                            }
+
+                            .ds-table tr.unpacked-row td {
+                                padding: 3px 8px;
+                                vertical-align: top;
+                            }
+                            .ds-table tr.unpacked-row td.r {
+                                text-align: right;
+                                white-space: nowrap;
+                            }
+                            .ds-table tr.unpacked-first td {
+                                padding-top: 20px;
+                            }
+                        </style>
+
+                        <!-- ══ HEADER ══════════════════════════════════════════════════ -->
+                        <div class="ds-header">
+                            <div class="ds-header-left">
+                                <t t-if="picking.company_id.logo">
+                                    <img t-att-src="'data:image/png;base64,' + picking.company_id.logo.decode('utf-8')"
+                                         class="ds-logo"/>
+                                </t>
+                                <div class="ds-company-name"><t t-esc="picking.company_id.name"/></div>
+                                <div class="ds-company-addr">
+                                    <t t-if="picking.company_id.street"><t t-esc="picking.company_id.street"/><br/></t>
+                                    <t t-if="picking.company_id.street2"><t t-esc="picking.company_id.street2"/><br/></t>
+                                    <t t-if="picking.company_id.city or picking.company_id.zip">
+                                        <t t-esc="picking.company_id.city or ''"/>
+                                        <t t-if="picking.company_id.city and picking.company_id.zip">, </t>
+                                        <t t-esc="picking.company_id.zip or ''"/><br/>
+                                    </t>
+                                    <t t-if="picking.company_id.state_id"><t t-esc="picking.company_id.state_id.name"/><br/></t>
+                                    <t t-if="picking.company_id.country_id"><t t-esc="picking.company_id.country_id.name"/></t>
+                                </div>
+                            </div>
+                            <div class="ds-header-right">
+                                <t t-if="picking.partner_id">
+                                    <div class="ds-delivery-label">Delivery Address:</div>
+                                    <div class="ds-delivery-addr">
+                                        <strong><t t-esc="picking.partner_id.name"/></strong><br/>
+                                        <t t-if="picking.partner_id.street"><t t-esc="picking.partner_id.street"/><br/></t>
+                                        <t t-if="picking.partner_id.street2"><t t-esc="picking.partner_id.street2"/><br/></t>
+                                        <t t-if="picking.partner_id.city or picking.partner_id.zip">
+                                            <t t-esc="picking.partner_id.city or ''"/>
+                                            <t t-if="picking.partner_id.city and picking.partner_id.zip">, </t>
+                                            <t t-esc="picking.partner_id.zip or ''"/><br/>
+                                        </t>
+                                        <t t-if="picking.partner_id.state_id"><t t-esc="picking.partner_id.state_id.name"/><br/></t>
+                                        <t t-if="picking.partner_id.country_id"><t t-esc="picking.partner_id.country_id.name"/><br/></t>
+                                        <t t-if="picking.partner_id.phone">&#9990; <t t-esc="picking.partner_id.phone"/></t>
+                                        <t t-elif="picking.partner_id.mobile">&#9990; <t t-esc="picking.partner_id.mobile"/></t>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- ══ NOMOR PICKING ════════════════════════════════════════════ -->
+                        <div class="ds-picking-number"><t t-esc="picking.name"/></div>
+
+                        <!-- ══ INFO BAR ════════════════════════════════════════════════ -->
+                        <div class="ds-info-bar">
+                            <t t-if="picking.origin">
+                                <div class="ds-info-cell">
+                                    <div class="ds-info-label">Order</div>
+                                    <div class="ds-info-value"><t t-esc="picking.origin"/></div>
+                                </div>
+                            </t>
+                            <div class="ds-info-cell">
+                                <div class="ds-info-label">Shipping Date</div>
+                                <div class="ds-info-value">
+                                    <t t-esc="picking.scheduled_date and str(picking.scheduled_date)[:16] or '-'"/>
+                                </div>
+                            </div>
+                            <t t-if="picking.sale_id and picking.sale_id.client_order_ref">
+                                <div class="ds-info-cell">
+                                    <div class="ds-info-label">Customer Reference</div>
+                                    <div class="ds-info-value"><t t-esc="picking.sale_id.client_order_ref"/></div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- TABEL PRODUK -->
+
+                        <t t-if="picking.packing_list_ids">
+
+                            <!-- Hitung set product yang masuk packing list -->
+                            <t t-set="packed_product_ids" t-value="picking.packing_list_ids.mapped('product_id').ids"/>
+
+                            <!-- Unique box_code berurutan -->
+                            <t t-set="seen_boxes" t-value="{}"/>
+                            <t t-set="ordered_boxes" t-value="[]"/>
+                            <t t-foreach="picking.packing_list_ids" t-as="pl">
+                                <t t-if="pl.box_code not in seen_boxes">
+                                    <t t-set="seen_boxes" t-value="{**seen_boxes, pl.box_code: True}"/>
+                                    <t t-set="ordered_boxes" t-value="ordered_boxes + [pl.box_code]"/>
+                                </t>
+                            </t>
+
+                            <!-- Product yang TIDAK ada di packing list -->
+                            <t t-set="unpacked_moves" t-value="picking.move_ids_without_package.filtered(lambda m: m.product_id.id not in packed_product_ids)"/>
+
+                            <!-- ── TABEL 1: Product yang masuk packing list, grouped per box ── -->
+                            <!-- Ganti seluruh blok tabel + tabel 2 menjadi ini -->
+                            <table class="ds-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:75%;">Product</th>
+                                        <th class="r" style="width:25%;">Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Packed: grouped per box -->
+                                    <t t-foreach="ordered_boxes" t-as="box_code">
+                                        <tr class="box-row">
+                                            <td colspan="2"><t t-esc="box_code"/></td>
+                                        </tr>
+                                        <t t-foreach="picking.packing_list_ids.filtered(lambda l: l.box_code == box_code)" t-as="pl_line">
+                                            <tr class="prod-row">
+                                                <td><t t-esc="pl_line.product_id.display_name"/></td>
+                                                <td class="r">
+                                                    <t t-esc="int(pl_line.qty_packed) if pl_line.qty_packed == int(pl_line.qty_packed) else pl_line.qty_packed"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <!-- Unpacked: tanpa box, dikasih jarak atas -->
+                                    <t t-if="unpacked_moves">
+                                        <t t-foreach="unpacked_moves" t-as="move">
+                                            <tr t-att-class="'unpacked-row' + (' unpacked-first' if move_index == 0 else '')">
+                                                <td><t t-esc="move.product_id.display_name"/></td>
+                                                <td class="r">
+                                                    <t t-esc="int(move.product_uom_qty) if move.product_uom_qty == int(move.product_uom_qty) else move.product_uom_qty"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                        </t>
+
+                        <!-- Tidak ada packing list sama sekali → flat fallback -->
+                        <t t-else="">
+                            <table class="ds-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:15%;">SKU</th>
+                                        <th style="width:55%;">Product</th>
+                                        <th class="r" style="width:15%;">Ordered</th>
+                                        <th class="r" style="width:15%;">Delivered</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="picking.move_line_ids" t-as="line">
+                                        <tr class="flat-row">
+                                            <td><t t-esc="line.product_id.default_code or ''"/></td>
+                                            <td><t t-esc="line.product_id.display_name"/></td>
+                                            <td class="r">
+                                                <t t-esc="int(line.reserved_uom_qty) if line.reserved_uom_qty == int(line.reserved_uom_qty) else line.reserved_uom_qty"/>
+                                                <t t-esc="' ' + (line.product_uom_id.name or '')"/>
+                                            </td>
+                                            <td class="r">
+                                                <t t-esc="int(line.qty_done) if line.qty_done == int(line.qty_done) else line.qty_done"/>
+                                                <t t-esc="' ' + (line.product_uom_id.name or '')"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

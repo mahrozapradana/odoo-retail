@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+    
+        <record id="hide_zero_stock" model="ir.config_parameter">
+            <field name="key">thinq_pos.hide_zero_stock</field>
+            <field name="value">1</field>
+        </record>
+    
+    </data>
+    
+
+</odoo>

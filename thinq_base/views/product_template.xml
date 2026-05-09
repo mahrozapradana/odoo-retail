@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 Thinq Technology -->
+<odoo>
+
+    <record id="view_ecommerce_inherit_product_template_form" model="ir.ui.view">
+        <field name="name">ecommerce.inherit.product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <group name="group_general" position="inside">
+                <separator string="E-Commerce List"/>
+                <newline/>
+                <field name="ecommerce_lines" widget="one2many" nolabel="1">
+                    <list string="E-Commerce Lines" editable="bottom">
+                        <field name="ecommerce_id"/>
+                        <field name="url" />
+                        <button class="oe_link" name="action_redirect_to_url" invisible="url in (False, None, '')" type="object" icon="fa-external-link"/>
+                    </list>
+                </field>
+            </group>
+        </field>
+    </record>
+
+</odoo>

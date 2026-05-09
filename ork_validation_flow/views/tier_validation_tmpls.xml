@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <template id="tier_validation_reviews" inherit_id="base_tier_validation.tier_validation_reviews">
+    <xpath expr="//field[@name='review_ids']/list" position="inside">
+      <field name="definition_id" />
+      <field name="flow_id" widget="many2many_tags" />
+    </xpath>
+  </template>
+
+  <template id="tier_validation_buttons" inherit_id="base_tier_validation.tier_validation_buttons">
+    <xpath expr="//button[@name='restart_validation']" position="after">
+      <button name="action_open_validation_history" string="Validation Histories" type="object" invisible="not validation_history_ids" />
+    </xpath>
+  </template>
+
+  <template id="tier_validation_histories">
+    <field name="validation_history_ids" invisible="1" />
+  </template>
+</odoo>

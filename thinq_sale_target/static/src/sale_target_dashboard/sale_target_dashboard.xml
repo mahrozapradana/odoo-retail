@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="thinq_sale_target.SaleTargetDashboard">
+    <div class="o_thinq_st_dashboard">
+
+      <t t-if="state.loading">
+        <div class="o_thinq_st_loading">
+          <div class="o_thinq_st_spinner" />
+          <span>Loading…</span>
+        </div>
+      </t>
+
+      <t t-else="">
+
+        <div class="o_thinq_st_header">
+          <div class="o_thinq_st_title">
+            <span class="o_thinq_st_title_icon">&#9783;</span>
+            Sales Dashboard
+            <t t-if="state.data and state.data.selected_company_name">
+              <span class="o_thinq_st_title_branch">
+                · <t t-esc="state.data.selected_company_name" />
+              </span>
+            </t>
+          </div>
+
+          <div class="o_thinq_st_controls">
+            <label class="o_thinq_st_control_label" for="st_date_input">DATE</label>
+            <input
+              id="st_date_input"
+              type="date"
+              class="o_thinq_st_date_input"
+              t-att-value="state.date"
+              t-on-change="onDateChange"
+            />
+
+            <select class="o_thinq_st_branch_select" t-on-change="onCompanyChange">
+              <t t-foreach="state.data.branches" t-as="branch" t-key="branch.id">
+                <option
+                  t-att-value="branch.id"
+                  t-att-selected="branch.id === state.data.selected_company_id"
+                >
+                  <t t-esc="branch.name" />
+                </option>
+              </t>
+            </select>
+          </div>
+        </div>
+
+        <div class="o_thinq_st_kpi_grid">
+
+          <div class="o_thinq_st_card">
+            <div class="o_thinq_st_card_head">
+              <span class="o_thinq_st_card_title">Total Sales</span>
+              <div class="o_thinq_st_period_sw">
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'today' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('today')"
+                >Today</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'this_week' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('this_week')"
+                >Week</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'this_month' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('this_month')"
+                >Month</button>
+              </div>
+            </div>
+
+            <div class="o_thinq_st_card_body" t-on-click="() => this.openKpiDetail(false)">
+              <div class="o_thinq_st_metric_row">
+                <span class="o_thinq_st_big_value">
+                  <t t-esc="formatCurrency(current.total_amount)" />
+                </span>
+              </div>
+              <div class="o_thinq_st_metric_sub">
+                <span class="o_thinq_st_metric_label">Total transactions (Rp)</span>
+                <t t-if="pctTotalAmount !== null">
+                  <span t-att-class="'o_thinq_st_badge ' + (isPositive(pctTotalAmount) ? 'up' : 'down')">
+                    <t t-if="isPositive(pctTotalAmount)">&#9650;</t>
+                    <t t-else="">&#9660;</t>
+                    <t t-esc="formatPct(pctTotalAmount)" />
+                  </span>
+                </t>
+              </div>
+            </div>
+
+            <div class="o_thinq_st_card_body o_thinq_st_card_body_secondary" t-on-click="() => this.openProductBreakdown()">
+              <div class="o_thinq_st_metric_row">
+                <span class="o_thinq_st_big_value secondary">
+                  <t t-esc="formatNumber(current.total_qty, 0)" />
+                </span>
+              </div>
+              <div class="o_thinq_st_metric_sub">
+                <span class="o_thinq_st_metric_label">Total items (units)</span>
+                <t t-if="pctTotalQty !== null">
+                  <span t-att-class="'o_thinq_st_badge ' + (isPositive(pctTotalQty) ? 'up' : 'down')">
+                    <t t-if="isPositive(pctTotalQty)">&#9650;</t>
+                    <t t-else="">&#9660;</t>
+                    <t t-esc="formatPct(pctTotalQty)" />
+                  </span>
+                </t>
+              </div>
+            </div>
+          </div>
+
+          <div class="o_thinq_st_card">
+            <div class="o_thinq_st_card_head">
+              <span class="o_thinq_st_card_title">Average Sales</span>
+              <div class="o_thinq_st_period_sw">
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'today' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('today')"
+                >Today</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'this_week' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('this_week')"
+                >Week</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'this_month' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('this_month')"
+                >Month</button>
+              </div>
+            </div>
+
+            <div class="o_thinq_st_card_body" t-on-click="() => this.openKpiDetail(false)">
+              <div class="o_thinq_st_metric_row">
+                <span class="o_thinq_st_big_value">
+                  <t t-esc="formatCurrency(current.avg_amount)" />
+                </span>
+              </div>
+              <div class="o_thinq_st_metric_sub">
+                <span class="o_thinq_st_metric_label">Average transaction (Rp)</span>
+                <t t-if="pctAvgAmount !== null">
+                  <span t-att-class="'o_thinq_st_badge ' + (isPositive(pctAvgAmount) ? 'up' : 'down')">
+                    <t t-if="isPositive(pctAvgAmount)">&#9650;</t>
+                    <t t-else="">&#9660;</t>
+                    <t t-esc="formatPct(pctAvgAmount)" />
+                  </span>
+                </t>
+              </div>
+
+              <div class="o_thinq_st_metric_row o_thinq_st_metric_row_secondary">
+                <span class="o_thinq_st_big_value secondary">
+                  <t t-esc="formatNumber(current.avg_qty, 2)" />
+                </span>
+              </div>
+              <div class="o_thinq_st_metric_sub">
+                <span class="o_thinq_st_metric_label">Items per transaction (units)</span>
+                <t t-if="pctAvgQty !== null">
+                  <span t-att-class="'o_thinq_st_badge ' + (isPositive(pctAvgQty) ? 'up' : 'down')">
+                    <t t-if="isPositive(pctAvgQty)">&#9650;</t>
+                    <t t-else="">&#9660;</t>
+                    <t t-esc="formatPct(pctAvgQty)" />
+                  </span>
+                </t>
+              </div>
+            </div>
+          </div>
+
+          <div class="o_thinq_st_card">
+            <div class="o_thinq_st_card_head">
+              <span class="o_thinq_st_card_title">Customers</span>
+              <div class="o_thinq_st_period_sw">
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'today' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('today')"
+                >Today</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'this_week' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('this_week')"
+                >Week</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.cardPeriod === 'this_month' ? ' active' : '')"
+                  t-on-click="() => this.setCardPeriod('this_month')"
+                >Month</button>
+              </div>
+            </div>
+
+            <div class="o_thinq_st_card_body" t-on-click="() => this.openKpiDetail(true)">
+              <div class="o_thinq_st_metric_row">
+                <span class="o_thinq_st_big_value">
+                  <t t-esc="current.new_customers || 0" />
+                </span>
+              </div>
+              <div class="o_thinq_st_metric_sub">
+                <span class="o_thinq_st_metric_label">New Customers</span>
+                <t t-if="pctNewCustomers !== null">
+                  <span t-att-class="'o_thinq_st_badge ' + (isPositive(pctNewCustomers) ? 'up' : 'down')">
+                    <t t-if="isPositive(pctNewCustomers)">&#9650;</t>
+                    <t t-else="">&#9660;</t>
+                    <t t-esc="formatPct(pctNewCustomers)" />
+                  </span>
+                </t>
+              </div>
+
+              <div class="o_thinq_st_metric_row o_thinq_st_metric_row_secondary">
+                <span class="o_thinq_st_big_value secondary">
+                  <t t-esc="current.existing_customers || 0" />
+                </span>
+              </div>
+              <div class="o_thinq_st_metric_sub">
+                <span class="o_thinq_st_metric_label">Existing Customers</span>
+                <t t-if="pctExistingCustomers !== null">
+                  <span t-att-class="'o_thinq_st_badge ' + (isPositive(pctExistingCustomers) ? 'up' : 'down')">
+                    <t t-if="isPositive(pctExistingCustomers)">&#9650;</t>
+                    <t t-else="">&#9660;</t>
+                    <t t-esc="formatPct(pctExistingCustomers)" />
+                  </span>
+                </t>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+<t t-if="branchComparisons.length">
+          <div class="o_thinq_st_branch_cmp">
+            <div class="o_thinq_st_bc_header">
+              <span class="o_thinq_st_bc_title">Branch Target Achievement</span>
+              <div class="o_thinq_st_period_sw">
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.branchPeriod === 'monthly' ? ' active' : '')"
+                  t-on-click="() => this.setBranchPeriod('monthly')"
+                >Month</button>
+                <button
+                  t-att-class="'o_thinq_st_period_btn' + (state.branchPeriod === 'weekly' ? ' active' : '')"
+                  t-on-click="() => this.setBranchPeriod('weekly')"
+                >Week</button>
+              </div>
+            </div>
+            <t t-foreach="branchComparisons" t-as="bc" t-key="bc.id">
+              <div class="o_thinq_st_bc_row">
+                <div class="o_thinq_st_bc_name" t-esc="bc.name" />
+                <div class="o_thinq_st_bc_track">
+                  <div
+                    t-att-class="branchBarClass(bc.achievement_percentage)"
+                    t-att-style="'width: ' + branchBarWidth(bc.achievement_percentage)"
+                  />
+                </div>
+                <div class="o_thinq_st_bc_vals">
+                  <span class="o_thinq_st_bc_achieve" t-esc="formatCurrency(bc.achievement_amount)" />
+                  <span class="o_thinq_st_bc_sep">/</span>
+                  <span class="o_thinq_st_bc_target" t-esc="formatCurrency(bc.target_amount)" />
+                </div>
+                <div class="o_thinq_st_bc_pct">
+                  <t t-esc="(bc.achievement_percentage || 0).toFixed(1)" />%
+                </div>
+              </div>
+            </t>
+          </div>
+        </t>
+
+      </t>
+
+    </div>
+  </t>
+
+</templates>

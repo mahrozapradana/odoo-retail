@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <menuitem id="menu_root_validation_flow" name="Validation Flow" sequence="9" groups="group_tier_validation" web_icon="ork_validation_flow,static/description/icon.png">
+    <menuitem id="menu_validation_flow" name="Validation Flows" action="action_window_tier_definition_flow" sequence="5" />
+
+    <menuitem id="menu_validation_history" name="Validation History" action="action_window_tier_validation_history" sequence="10" />
+
+    <menuitem id="menu_separator_definition_flow_config" name="Configuration" sequence="99">
+      <menuitem id="menu_tier_definition" action="base_tier_validation.tier_definition_action" sequence="5" />
+
+      <menuitem id="menu_tier_validation_exception" action="base_tier_validation.tier_validation_exception_action" sequence="10" />
+    </menuitem>
+  </menuitem>
+</odoo>

@@ -1,0 +1,110 @@
+/* Khusus untuk field address yang lebih kecil lagi */
+.o_address_format .o_field_widget input,
+.o_address_format .o_field_widget select {
+    font-size: 16px !important;
+    height: 28px !important;
+    padding: 3px 6px !important;
+}
+
+/* Memberikan spacing antara city, state, zip */
+.o_address_format .o_address_city {
+    margin-right: 10px !important;
+}
+
+.o_address_format .o_address_state {
+    margin-right: 10px !important;
+}
+
+.o_address_format .o_address_zip {
+    margin-right: 10px !important;
+}
+
+/* Mengatur label agar lebih kecil */
+.o_form_view .o_form_label {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+}
+
+/* Khusus untuk phone widget */
+.o_field_phone input {
+    font-size: 16px !important;
+    height: 30px !important;
+    min-width: 200px !important;
+    width: 260px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: inline-block !important;
+}
+
+/* Mengecilkan icon pada widget phone */
+.o_field_phone .fa,
+.o_field_phone .fa-phone,
+.o_field_phone .fa-mobile,
+.o_field_phone .fa-phone-square,
+.o_field_phone .o_external_button,
+.o_field_phone .o_external_button > span,
+.o_field_phone .o_external_button > i {
+    font-size: 14px !important;
+    width: 18px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+    vertical-align: middle !important;
+    padding: 0 2px !important;
+}
+
+/* Perjelas checkbox pickup pada order line POS */
+.o_form_view .o_list_renderer th[data-name="picked_up"],
+.o_form_view .o_list_renderer td[name="picked_up"] {
+    text-align: center !important;
+}
+
+.o_form_view .o_list_renderer td[name="picked_up"] .form-check,
+.o_form_view .o_list_renderer td[name="picked_up"] .o-checkbox {
+    display: flex;
+    justify-content: center;
+}
+
+.o_form_view .o_list_renderer td[name="picked_up"] input[type="checkbox"],
+.o_form_view .o_list_renderer .thinq_pos_picked_up_checkbox input[type="checkbox"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-grid;
+    place-content: center;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    border: 2px solid #6b7280 !important;
+    border-radius: 4px !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 1px rgba(107, 114, 128, 0.15) !important;
+    opacity: 1 !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.o_form_view .o_list_renderer td[name="picked_up"] input[type="checkbox"]::after,
+.o_form_view .o_list_renderer .thinq_pos_picked_up_checkbox input[type="checkbox"]::after {
+    content: "";
+    width: 5px;
+    height: 10px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transform-origin: center;
+    margin-top: -1px;
+    transition: transform 0.12s ease;
+}
+
+.o_form_view .o_list_renderer td[name="picked_up"] input[type="checkbox"]:checked,
+.o_form_view .o_list_renderer .thinq_pos_picked_up_checkbox input[type="checkbox"]:checked {
+    background-color: #714b67 !important;
+    border-color: #714b67 !important;
+}
+
+.o_form_view .o_list_renderer td[name="picked_up"] input[type="checkbox"]:checked::after,
+.o_form_view .o_list_renderer .thinq_pos_picked_up_checkbox input[type="checkbox"]:checked::after {
+    transform: rotate(45deg) scale(1);
+}
+

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit product.product form view-->
+    <record id="product_product_view_form_inherit_thinq" model="ir.ui.view">
+        <field name="name">product.product.view.form.inherit.thinq</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_standard_price']/field[@name='default_code']" position="attributes">
+                <attribute name="string">SKU</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="product_parent_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_inherit_product_product_list" model="ir.ui.view">
+        <field name="name">custom.inherit.product.product.list</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="before">
+                <field name="product_parent_id"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

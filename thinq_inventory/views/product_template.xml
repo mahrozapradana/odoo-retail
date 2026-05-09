@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Product Template Form View -->
+    <record id="view_template_property_form_inherit" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.thinq</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- helper field, tidak perlu ditampilkan -->
+            <xpath expr="//field[@name='categ_id']" position="before">
+                <field name="is_branch_user" invisible="1"/>
+                <!-- Hide raw fields -->
+                <field name="vitrum_spher" invisible="1"/>
+                <field name="vitrum_cylndr" invisible="1"/> 
+                <field name="add" invisible="1"/>
+            </xpath>
+            
+            <!-- hide cost field untuk branch users -->
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="invisible">is_branch_user</attribute>
+            </xpath>
+
+            <xpath expr="//label[@for='standard_price']" position="attributes">
+                <attribute name="invisible">is_branch_user</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="brand_id" string="Brand" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <group string="Product Type">
+                    <field name="is_frame"/>
+                    <field name="is_lens"/>
+                </group>
+                <group string="Supplier Information">
+                    <field name="supplier_sku"/>
+                </group>
+
+                <!-- Frame-specific fields -->
+                <separator string="Frame Specifications" invisible="not is_frame"/>
+                <group invisible="not is_frame">
+                    <group string="Material and Color">
+                        <field name="material_id"/>
+                        <field name="color_id"/>
+                        <field name="frame_shape_id"/>
+                    </group>
+                    <group string="Dimensions">
+                        <field name="rim_size"/>
+                        <field name="bridge_size"/>
+                        <field name="temple_size"/>
+                        <field name="frame_height"/>
+                        <field name="weight"/>
+                    </group>
+                </group>
+                
+                <!-- Lens-specific fields (internal only) -->
+                <separator string="Lens Specifications (Internal)" invisible="not is_lens" />
+                <group invisible="not is_lens" >
+                    <group>
+                        <field name="is_plano"/>
+                    </group>
+                    <group string="Lens Power Specifications">
+                        <!-- Vitrum Sphere Display - User input di sini -->
+                        <field name="vitrum_spher_display" 
+                               readonly="is_plano"
+                               placeholder="e.g., +1.75, -1.75, 0"
+                               help="Spherical power: +1.75, -1.75, or 0"/>
+                        
+                        <!-- Vitrum Cylinder Display - User input di sini -->
+                        <field name="vitrum_cylndr_display" 
+                               readonly="is_plano"
+                               placeholder="e.g., +0.50, -0.75, 0"
+                               help="Cylindrical power: +0.50, -0.75, or 0"/>
+                        
+                        <!-- Add Display - User input di sini -->
+                        <field name="add_display" 
+                               readonly="is_plano"
+                               placeholder="e.g., +1.25"
+                               help="Add power: always positive with + prefix"/>
+                    </group>
+                </group>
+
+            </xpath>
+
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="product_parent_id"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="product_template_only_form_view_inherit_thinq_sku" model="ir.ui.view">
+        <field name="name">product.template.only.form.inherit.thinq.sku</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_standard_price']/field[@name='default_code']" position="attributes">
+                <attribute name="string">SKU</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Product Template List View untuk menampilkan lens specs -->
+    <record id="product_template_tree_view_inherit" model="ir.ui.view">
+        <field name="name">product.template.tree.inherit.thinq</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <!-- Hide Cost column for branch users -->
+            <xpath expr="//field[@name='standard_price']" position="before">
+                <field name="is_branch_user" column_invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="invisible">is_branch_user</attribute>
+            </xpath> 
+            
+            <!-- Hide raw fields -->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="vitrum_spher" column_invisible="1"/>
+                <field name="vitrum_cylndr" column_invisible="1"/>
+                <field name="add" column_invisible="1"/>
+            </xpath>
+            
+            <!-- Move default_code to the first position -->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="default_code" string="SKU" optional="show"/>
+            </xpath>
+            
+            <!-- Add lens specifications columns with display fields -->
+            <xpath expr="//field[@name='list_price']" position="after">
+                <field name="is_lens" column_invisible="1"/>
+                <field name="vitrum_spher_display" 
+                       optional="hide" 
+                       string="Vitrum Sphere"
+                       invisible="not is_lens"/>
+                <field name="vitrum_cylndr_display" 
+                       optional="hide" 
+                       string="Vitrum Cylinder"
+                       invisible="not is_lens"/>
+                <field name="add_display" 
+                       optional="hide" 
+                       string="Add"
+                       invisible="not is_lens"/>
+            </xpath>
+            
+            <!-- Remove the original default_code field if it exists -->
+            <xpath expr="//field[@name='default_code'][position()>1]" position="replace"/>
+
+            <field name="product_tag_ids" position="before">
+                <field name="product_parent_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Rest of your existing views remain the same -->
+    <record id="product_product_stock_tree" model="ir.ui.view">
+        <field name="name">product.product.view.form.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <field name="free_qty" position="attributes">
+                <attribute name="string">Unreserved</attribute>
+            </field>
+            <field name="free_qty" position="after">
+                <field name="reserved_quantity" string="Reserved Stock" optional="show"/>
+            </field>
+            <field name="uom_id" position="after">
+                <field name="company_id" optional="hide"/>
+                <field name="entity_id" string="Entity" optional="show"/>
+                <field name="branch_id" string="Branch" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_stock_product_tree_inherit" model="ir.ui.view">
+        <field name="name">product.product.view.form.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.view_stock_product_tree"/>
+        <field name="arch" type="xml">
+            <field name="virtual_available" position="after">
+                <field name="free_qty" string="Unreserved Stock" optional="show"/>
+                <field name="reserved_quantity" string="Reserved Stock" optional="show"/>
+            </field>
+            <field name="uom_id" position="after">
+                <field name="company_id" optional="hide"/>
+                <field name="entity_id" string="Entity" optional="show"/>
+                <field name="branch_id" string="Branch" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_kanban_view_inherit_custom" model="ir.ui.view">
+        <field name="name">product_template_kanban_view_inherit_custom</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('mb-1')]" position="inside">
+                <span t-if="record.product_parent_id.value">
+                    <field name="product_parent_id"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

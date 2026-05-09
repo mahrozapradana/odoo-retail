@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!--
+        Patch the GraphView.Buttons template to pass the full activeMeasures
+        array to ReportViewMeasures (instead of a single-element wrapper).
+        ReportViewMeasures already supports arrays and renders checkboxes via
+        activeMeasures.includes(measure) with closingMode="'none'".
+
+        For pie charts we clamp to a single-element array because pie charts
+        cannot meaningfully display multiple measures simultaneously.
+    -->
+    <t t-name="web.GraphView.Buttons" t-inherit="web.GraphView.Buttons" t-inherit-mode="extension">
+        <xpath expr="//ReportViewMeasures" position="attributes">
+            <attribute name="activeMeasures">
+                model.metaData.mode === 'pie'
+                    ? [(model.metaData.activeMeasures and model.metaData.activeMeasures[0]) or model.metaData.measure]
+                    : (model.metaData.activeMeasures or [model.metaData.measure])
+            </attribute>
+        </xpath>
+    </t>
+
+</templates>

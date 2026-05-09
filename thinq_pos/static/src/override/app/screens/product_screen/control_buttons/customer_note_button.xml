@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.OrderlineNoteButton" t-inherit-mode="extension">
+        <xpath expr="//button" position="attributes">
+            <attribute name="t-att-disabled">this.props.label !== 'General Note' and !pos.get_order()?.get_selected_orderline()</attribute>
+        </xpath>
+    </t>
+</templates>

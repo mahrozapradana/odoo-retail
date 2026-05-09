@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="product.pricelist.item" name="_cleanup_legacy_thinq_sale_pricelist_view"/>
+
+    <record id="product_pricelist_item_form_view_inherit_thinq_base" model="ir.ui.view">
+        <field name="name">product.pricelist.item.form.inherit.thinq_base</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='pricelist_rule_base']//field[@name='price_surcharge']" position="replace">
+                <label for="price_surcharge"/>
+                <div class="o_row gap-3" style="width: 60% !important;">
+                    <field name="extra_fee_type" nolabel="1"/>
+                    <field name="price_surcharge"
+                        nolabel="1"
+                        widget="monetary"
+                        options="{'currency_field': 'currency_id', 'field_digits': True}"
+                        invisible="extra_fee_type != 'fixed'"/>
+                    <field name="price_surcharge"
+                        nolabel="1"
+                        invisible="extra_fee_type != 'percentage'"/>
+                    <span invisible="extra_fee_type != 'percentage'">%</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+  <record id="form_auth_jwt_validator" model="ir.ui.view">
+    <field name="name">Auth_jwt_validator Form View</field>
+    <field name="model">auth.jwt.validator</field>
+    <field name="inherit_id" ref="auth_jwt.view_auth_jwt_validator_form" />
+    <field name="arch" type="xml">
+      <xpath position="attributes" expr="//field[@name='partner_id_strategy']">
+        <attribute name="required">user_id_strategy == 'from_partner'</attribute>
+      </xpath>
+      <xpath position="after" expr="//field[@name='user_id_strategy']">
+        <div class="alert alert-warning" role="alert" invisible="user_id_strategy != 'from_partner' or partner_id_strategy">
+          <strong>Warning:</strong>
+          'From Partner Record' strategy requires a Partner Id Strategy to be configured below.
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

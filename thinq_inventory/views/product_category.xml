@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_category_form_archive" model="ir.ui.view">
+        <field name="name">thinq.product.category.form.archive</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="stock.product_category_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <field name="removal_strategy_id" position="after">
+                <field name="active" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_product_category_list_archive" model="ir.ui.view">
+        <field name="name">thinq.product.category.list.archive</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" search="[('model', '=', 'product.category'), ('type', '=', 'list'), ('inherit_id', '=', False)]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[1]" position="after">
+                <field name="active" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_category_search_archive" model="ir.ui.view">
+        <field name="name">thinq.product.category.search.archive</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" search="[('model', '=', 'product.category'), ('type', '=', 'search'), ('inherit_id', '=', False)]"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter
+                    name="archived"
+                    string="Archived"
+                    context="{'active_test': False}"
+                    domain="[('active', '=', False)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+
+        <!-- Wizard View: Packing List -->
+        <record id="stock_picking_packing_list_wizard_view_form" model="ir.ui.view">
+            <field name="name">stock.picking.packing.list.wizard.view.form</field>
+            <field name="model">stock.picking.packing.list.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Packing List">
+                    <group>
+                        <field name="picking_id" invisible="1"/>
+                        <field name="available_product_ids" widget="many2many_tags" invisible="1"/>
+                    </group>
+
+                    <!--
+                        Header section: Box Name + SKU Code
+                        Ini adalah 2 field utama yang user pakai sebelum/saat scan.
+
+                        Box Name  : nama box aktif (misal "Box 1"). Setiap produk
+                                    yang ditambahkan via SKU Code akan otomatis
+                                    menggunakan Box Name ini sebagai Box Code di baris.
+
+                        SKU Code  : user input manual atau scan barcode.
+                                    onchange di Python akan:
+                                    - cari product berdasarkan SKU di DO ini
+                                    - tambah baris baru ATAU increment qty jika
+                                      (box_code + product) sudah ada di tabel.
+                                    - reset field ini setelah diproses.
+                    -->
+                    <group string="Header">
+                        <group>
+                            <field name="box_name"
+                                   placeholder="Contoh: Box 1"
+                                   autofocus="1"/>
+                        </group>
+                        <group>
+                            <field name="sku_code"
+                                   placeholder="Scan atau input SKU Code, tekan Enter"
+                                   widget="char"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page name="packing_lines" string="Packing List">
+                            <field name="line_ids">
+                                <list editable="bottom"
+                                      decoration-danger="qty_packed > demand_qty">
+                                    <field name="box_code" string="Box Code"/>
+                                    <field name="product_id"
+                                           string="Product"
+                                           domain="[('id', 'in', parent.available_product_ids)]"/>
+                                    <field name="product_uom_id" string="Unit" optional="show"/>
+                                    <field name="qty_packed" string="Qty"/>
+                                    <field name="cumulative_qty"
+                                           string="Cumulative Packed"
+                                           optional="show"
+                                           readonly="1"/>
+                                    <field name="demand_qty"
+                                           string="Demand (DO)"
+                                           optional="show"
+                                           readonly="1"/>
+                                </list>
+                            </field>
+                            <div class="o_form_label text-muted small mt-2">
+                                <i class="fa fa-info-circle"/> Satu produk dapat diisi di beberapa baris dengan box berbeda.
+                                Cumulative Packed menampilkan total qty produk tersebut di seluruh baris.
+                                Baris berwarna merah jika Cumulative melebihi Demand.
+                            </div>
+                            <div class="o_form_label text-muted small mt-2">
+                                <i class="fa fa-info-circle"/>
+                                Isi <b>Box Name</b> lalu scan/input <b>SKU Code</b> — produk otomatis masuk ke tabel dengan qty +1 setiap scan.
+                                Satu produk bisa diisi di beberapa box. Baris merah jika Cumulative melebihi Demand.
+                            </div>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button string="Save" name="action_save" type="object"
+                                class="btn-primary"
+                                confirm="The existing packing list will be replaced. Continue?"/>
+                        <button string="Discard" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action: Buka wizard Packing List -->
+        <record id="stock_picking_packing_list_wizard_action" model="ir.actions.act_window">
+            <field name="name">Packing List</field>
+            <field name="res_model">stock.picking.packing.list.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

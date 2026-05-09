@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="0">
+        <!-- CRM Mobile Apps -->
+        <record id="tier_buddie" model="loyalty.program">
+            <field name="name">Buddie</field>
+            <field name="is_api" eval="True"/>
+            <field name="promotion_class_id" ref="thinq_pos.class_buddie"/>
+            <field name="program_type">loyalty</field>
+            <field name="applies_on">future</field>
+            <field name="company_id" eval="False"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="trigger">auto</field>
+        </record>
+
+        <record id="tier_bestie" model="loyalty.program">
+            <field name="name">Bestie</field>
+            <field name="is_api" eval="True"/>
+            <field name="promotion_class_id" ref="thinq_pos.class_bestie"/>
+            <field name="program_type">loyalty</field>
+            <field name="applies_on">future</field>
+            <field name="company_id" eval="False"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="trigger">auto</field>
+        </record>
+
+        <record id="tier_mooie" model="loyalty.program">
+            <field name="name">Mooie</field>
+            <field name="is_api" eval="True"/>
+            <field name="promotion_class_id" ref="thinq_pos.class_mooie"/>
+            <field name="program_type">loyalty</field>
+            <field name="applies_on">future</field>
+            <field name="company_id" eval="False"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="trigger">auto</field>
+        </record>
+        <!-- CRM Mobile Apps -->
+
+        <!-- First Login Voucher -->
+        <record id="first_login" model="loyalty.program">
+            <field name="name">First Login</field>
+            <field name="is_api" eval="True"/>
+            <field name="promotion_class_id" ref="thinq_pos.class_first_login"/>
+            <field name="program_type">coupons</field>
+            <field name="applies_on">current</field>
+            <field name="company_id" eval="False"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="trigger">with_code</field>
+        </record>
+
+            <record id="first_login_rule" model="loyalty.rule">
+                <field name="program_id" ref="first_login"/>
+                <field name="minimum_qty">1</field>
+                <field name="minimum_amount">250000</field>
+            </record>
+
+            <record id="first_login_reward" model="loyalty.reward">
+                <field name="program_id" ref="first_login"/>
+                <field name="reward_type">discount</field>
+                <field name="discount">25000</field>
+                <field name="discount_mode">per_order</field>
+                <field name="description">First Login Reward</field>
+            </record>
+        
+        <record id="membership_birthday" model="loyalty.program">
+            <field name="name">Membership Birthday</field>
+            <field name="is_api" eval="True"/>
+            <field name="promotion_class_id" ref="thinq_pos.class_membership_birthday"/>
+            <field name="program_type">coupons</field>
+            <field name="applies_on">current</field>
+            <field name="company_id" eval="False"/>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="trigger">with_code</field>
+        </record>
+
+            <record id="membership_birthday_reward" model="loyalty.reward">
+                <field name="program_id" ref="membership_birthday"/>
+                <field name="reward_type">discount</field>
+                <field name="discount">25000</field>
+                <field name="discount_mode">per_order</field>
+                <field name="description">Membership Birthday Reward</field>
+            </record>
+        
+    </data>
+    
+
+</odoo>
